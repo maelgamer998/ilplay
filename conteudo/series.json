@@ -1,0 +1,32 @@
+[
+  {
+    "capa": "",
+    "descricao": "Item fictício só para mostrar o formato, com temporadas e episódios. Edite conteudo/series.json no GitHub.",
+    "genero": "Exemplo",
+    "temporadas": [
+      {
+        "episodios": [
+          {
+            "descricao": "Coloque o link do episódio aqui.",
+            "link": "",
+            "titulo": "Episódio 1 (exemplo)"
+          },
+          {
+            "descricao": "Coloque o link do episódio aqui.",
+            "link": "",
+            "titulo": "Episódio 2 (exemplo)"
+          }
+        ],
+        "numero": 1
+      }
+    ],
+    "titulo": "Série de exemplo (troque pela sua)"
+  },
+  {
+    "capa": "",
+    "descricao": "Uma série também pode ser um item simples, sem episódios, igual a um filme.",
+    "genero": "Exemplo",
+    "link": "",
+    "titulo": "Série simples (exemplo)"
+  }
+]
