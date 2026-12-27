@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Adaptador de catalogo do BrazucaPlay via JSON-RPC do Kodi."""
-import base64
+"""Adaptador do catálogo do BrazucaPlay usando a API JSON-RPC do Kodi."""
 import json
 from urllib.parse import quote
 import xbmc
 
 PROVIDER_ID = "plugin.video.BrazucaPlay.Matrix"
 
-# Rotas internas publicadas pelo proprio plugin fornecedor.
+# Estas rotas são os parâmetros internos usados pelo menu do provedor.
+# Para modos diferentes de 1, o BrazucaPlay recebe a rota sem Base64.
 CATEGORY_ROUTES = {
     "tv": ("#menu_canais", 21),
     "filmes": ("#filmes_menu", 27),
@@ -24,27 +24,26 @@ class ProviderError(Exception):
 
 
 def _plugin_url(route, mode):
-    # O BrazucaPlay espera url = hex(base64(rota)) no parametro "url".
-    encoded = base64.b16encode(base64.b64encode(route.encode("utf-8"))).decode("ascii")
-    return "plugin://{}/?url={}&mode={}".format(PROVIDER_ID, quote(encoded), mode)
+    return "plugin://{}/?url={}&mode={}".format(
+        PROVIDER_ID, quote(route, safe=""), int(mode)
+    )
 
 
 class BrazucaBackend:
     def _jsonrpc(self, method, params):
         payload = {
             "jsonrpc": "2.0",
-            "id": 1,
+            "id": "ilplay",
             "method": method,
             "params": params,
         }
-        raw = xbmc.executeJSONRPC(json.dumps(payload))
         try:
-            response = json.loads(raw)
-        except Exception:
-            raise ProviderError("O Kodi retornou uma resposta inválida ao consultar o provedor.")
+            response = json.loads(xbmc.executeJSONRPC(json.dumps(payload)))
+        except Exception as exc:
+            raise ProviderError("Não foi possível interpretar a resposta do Kodi: {}".format(exc))
         if response.get("error"):
-            message = response["error"].get("message", "Falha ao consultar o provedor.")
-            raise ProviderError(message)
+            detail = response["error"].get("message", "Erro desconhecido")
+            raise ProviderError("O Kodi não conseguiu consultar o catálogo do BrazucaPlay: " + detail)
         return response.get("result", {})
 
     def open_category(self, category):
@@ -61,19 +60,20 @@ class BrazucaBackend:
             "media": "video",
             "properties": ["title", "genre", "year", "plot", "thumbnail", "art", "filetype"],
         })
-        files = result.get("files", [])
+        entries = result.get("files", [])
         items = []
-        for entry in files:
+        for entry in entries:
             file_path = entry.get("file", "")
             if not file_path:
                 continue
+            art = entry.get("art") or {}
             filetype = entry.get("filetype", "")
             is_folder = filetype == "directory" or bool(entry.get("isFolder", False))
             items.append({
                 "label": entry.get("label") or entry.get("title") or "Sem título",
                 "file": file_path,
-                "thumbnail": entry.get("thumbnail") or entry.get("art", {}).get("thumb", ""),
-                "plot": entry.get("plot", ""),
+                "thumbnail": entry.get("thumbnail") or art.get("thumb") or art.get("poster") or "",
+                "plot": entry.get("plot") or "",
                 "is_folder": is_folder,
             })
         return items
