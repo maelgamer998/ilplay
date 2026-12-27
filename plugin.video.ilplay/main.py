@@ -43,7 +43,6 @@ class ILPlayWindow(xbmcgui.WindowDialog):
     def _build(self):
         self.setProperty("ILPLAY", "true")
         self.addControl(xbmcgui.ControlImage(0, 0, 1280, 720, FANART))
-        self.addControl(xbmcgui.ControlImage(0, 0, 1280, 720, os.path.join(ADDON_PATH, "resources", "media", "overlay.png")))
         self.addControl(xbmcgui.ControlImage(54, 32, 190, 76, ICON))
         self.addControl(xbmcgui.ControlLabel(270, 42, 760, 42, "SEU ENTRETENIMENTO EM UM SÓ LUGAR", textColor="0xFFFFFFFF", font="font13"))
         self.addControl(xbmcgui.ControlLabel(1030, 45, 210, 34, "IL PLAY  •  LIVE", textColor="0xFFB78CFF", font="font12"))
@@ -59,7 +58,7 @@ class ILPlayWindow(xbmcgui.WindowDialog):
                 font="font13", alignment=0
             )
             self.addControl(button)
-            self.category_buttons.append((control_id, key, label))
+            self.category_buttons.append((button.getId(), key, label))
             y += 55
         self.addControl(xbmcgui.ControlLabel(340, 145, 820, 48, "Destaques", textColor="0xFFFFFFFF", font="font20"))
         self.content_list = xbmcgui.ControlList(
@@ -73,7 +72,7 @@ class ILPlayWindow(xbmcgui.WindowDialog):
         self.addControl(self.content_list)
         self.status = xbmcgui.ControlLabel(340, 670, 850, 28, "Conectando ao catálogo...", textColor="0xFFB8B2C5", font="font11")
         self.addControl(self.status)
-        self.setFocus(self.category_buttons and self.getControl(100) or self.content_list)
+        self.setFocus(self.getControl(self.category_buttons[0][0]) if self.category_buttons else self.content_list)
 
     def _set_status(self, message):
         self.status.setLabel(message)
