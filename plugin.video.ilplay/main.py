@@ -253,12 +253,28 @@ class ILPlayWindow(xbmcgui.WindowDialog):
                 self.close()
 
 
+def provider_is_available():
+    """Confirma o provedor consultando diretamente o gerenciador de add-ons."""
+    try:
+        provider = xbmcaddon.Addon(id="plugin.video.BrazucaPlay.Matrix")
+        return (
+            provider.getAddonInfo("id") == "plugin.video.BrazucaPlay.Matrix"
+            and bool(provider.getAddonInfo("version"))
+        )
+    except Exception as exc:
+        xbmc.log(
+            "IL PLAY: provedor BrazucaPlay Matrix indisponível: {}".format(exc),
+            xbmc.LOGWARNING
+        )
+        return False
+
+
 def run():
-    if not xbmc.getCondVisibility("System.HasAddon(plugin.video.BrazucaPlay.Matrix)"):
+    if not provider_is_available():
         xbmcgui.Dialog().ok(
             "IL PLAY",
-            "Para carregar os catálogos, instale o provedor BrazucaPlay Matrix.\n"
-            "O IL PLAY continuará sendo a interface principal."
+            "O Kodi não conseguiu acessar o provedor BrazucaPlay Matrix.\n"
+            "Confirme se ele está ativado e tente novamente."
         )
         return
     window = ILPlayWindow()
