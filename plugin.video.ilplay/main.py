@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""IL PLAY 2.1.3 - interface própria para Kodi Matrix e versões compatíveis."""
+"""IL PLAY 2.1.4 - interface Smart TV para Kodi Matrix e versões compatíveis."""
 import os
 import sys
 import xbmc
@@ -36,7 +36,7 @@ CATEGORIES = [
 # A janela usa uma área de referência 1280x720, padrão da interface do Kodi.
 SCREEN_W = 1280
 SCREEN_H = 720
-ITEMS_PER_PAGE = 8
+ITEMS_PER_PAGE = 6
 
 
 def log(message, level=xbmc.LOGINFO):
@@ -66,58 +66,78 @@ class ILPlayWindow(xbmcgui.WindowDialog):
 
     def _build(self):
         self.setProperty("ILPLAY", "true")
+
+        # Fundo geral e painel lateral.
         if os.path.isfile(FANART):
-            self._add(xbmcgui.ControlImage(0, 0, SCREEN_W, SCREEN_H, FANART))
-        # Painel lateral e cabeçalho
-        self._add(xbmcgui.ControlImage(0, 0, 310, SCREEN_H, FANART))
+            self._add(xbmcgui.ControlImage(
+                0, 0, SCREEN_W, SCREEN_H, FANART,
+                colorDiffuse="0xFF171020"
+            ))
+            self._add(xbmcgui.ControlImage(
+                0, 0, 292, SCREEN_H, FANART,
+                colorDiffuse="0xD910091D"
+            ))
+            # Faixa de destaque no topo da área de conteúdo.
+            self._add(xbmcgui.ControlImage(
+                310, 18, 950, 150, FANART,
+                colorDiffuse="0xB84B2370"
+            ))
+
         self._add(xbmcgui.ControlLabel(
-            48, 28, 235, 58, "IL PLAY",
+            38, 34, 230, 58, "IL PLAY",
             textColor="0xFFFFFFFF", font="font30"
         ))
         self._add(xbmcgui.ControlLabel(
-            50, 88, 230, 28, "SEU ENTRETENIMENTO EM UM SÓ LUGAR",
-            textColor="0xFFD8CBEA", font="font10"
+            40, 91, 230, 32, "SEU ENTRETENIMENTO EM UM SÓ LUGAR",
+            textColor="0xFFE0D2F2", font="font10"
         ))
         self._add(xbmcgui.ControlLabel(
-            1010, 42, 220, 30, "●  IL PLAY",
-            textColor="0xFFB78CFF", font="font12"
-        ))
-        self._add(xbmcgui.ControlLabel(
-            50, 145, 230, 30, "NAVEGAR",
-            textColor="0xFFB78CFF", font="font12"
+            40, 160, 220, 28, "EXPLORAR",
+            textColor="0xFFC99AFF", font="font12"
         ))
 
-        y = 184
+        y = 202
         for label, key, description in CATEGORIES:
             button = xbmcgui.ControlButton(
-                42, y, 236, 42, label,
+                32, y, 238, 46, label,
                 focusTexture="", noFocusTexture="",
                 textColor="0xFFE8E2F0", focusedColor="0xFFFFFFFF",
-                disabledColor="0xFF77717F", font="font13", alignment=0
+                disabledColor="0xFF77717F", font="font14", alignment=0
             )
             self._add(button)
             self.category_buttons.append((button.getId(), key, label))
-            y += 48
+            y += 51
 
         self.home_button = xbmcgui.ControlButton(
-            42, 548, 236, 42, "⌂   INÍCIO",
+            32, 590, 238, 46, "⌂   INÍCIO",
             focusTexture="", noFocusTexture="",
-            textColor="0xFFD9C6F2", focusedColor="0xFFFFFFFF",
-            font="font12", alignment=0
+            textColor="0xFFDCC7F5", focusedColor="0xFFFFFFFF",
+            font="font13", alignment=0
         )
         self._add(self.home_button)
+
         self.page_title = self._add(xbmcgui.ControlLabel(
-            340, 125, 820, 46, "Bem-vindo ao IL PLAY",
+            340, 48, 760, 48, "Bem-vindo ao IL PLAY",
             textColor="0xFFFFFFFF", font="font24"
         ))
         self.page_subtitle = self._add(xbmcgui.ControlLabel(
-            342, 169, 820, 28, "Escolha uma categoria para explorar o catálogo.",
-            textColor="0xFFD0C8DA", font="font12"
+            342, 100, 800, 30,
+            "Filmes, séries, canais, desenhos e muito mais.",
+            textColor="0xFFF0E5FA", font="font12"
         ))
-        self.status = self._add(xbmcgui.ControlLabel(
-            340, 680, 850, 24, "Interface IL PLAY pronta.",
+        self._add(xbmcgui.ControlLabel(
+            1030, 42, 190, 26, "IL PLAY  •  2.1.4",
+            textColor="0xFFFFD5A6", font="font11"
+        ))
+        self._add(xbmcgui.ControlLabel(
+            340, 680, 870, 24, "CATÁLOGOS E REPRODUÇÃO  •  BRAZUCAPLAY MATRIX",
             textColor="0xFFB8B2C5", font="font10"
         ))
+        self.status = self._add(xbmcgui.ControlLabel(
+            340, 650, 870, 24, "Interface pronta.",
+            textColor="0xFFD8C5EF", font="font11"
+        ))
+
         try:
             self.setFocus(self.getControl(self.category_buttons[0][0]))
         except Exception:
@@ -167,7 +187,7 @@ class ILPlayWindow(xbmcgui.WindowDialog):
 
         if not visible:
             message = xbmcgui.ControlLabel(
-                355, 285, 780, 54, "Nenhum conteúdo encontrado nesta categoria.",
+                360, 310, 780, 54, "Nenhum conteúdo encontrado nesta categoria.",
                 textColor="0xFFE8E5F0", font="font16"
             )
             self._add(message, True)
@@ -175,30 +195,34 @@ class ILPlayWindow(xbmcgui.WindowDialog):
 
         for local_index, entry in enumerate(visible):
             item_index = start + local_index
-            column = local_index % 4
-            row = local_index // 4
-            x = 338 + column * 220
-            y = 220 + row * 208
+            column = local_index % 3
+            row = local_index // 3
+            x = 330 + column * 300
+            y = 205 + row * 205
             art = entry.get("thumbnail") or ICON
+
             if art:
-                image = xbmcgui.ControlImage(x + 4, y, 190, 112, art)
+                image = xbmcgui.ControlImage(
+                    x + 5, y, 248, 124, art
+                )
                 self._add(image, True)
+
             label = (entry.get("label") or "Sem título").strip()
             button = xbmcgui.ControlButton(
-                x, y + 116, 198, 38, label,
+                x, y + 128, 258, 40, label,
                 focusTexture="", noFocusTexture="",
-                textColor="0xFFF1ECF7", focusedColor="0xFFCB9BFF",
-                disabledColor="0xFF77717F", font="font13", alignment=2
+                textColor="0xFFF1ECF7", focusedColor="0xFFD7B2FF",
+                disabledColor="0xFF77717F", font="font14", alignment=2
             )
             self._add(button, True)
             self.card_buttons.append((button.getId(), item_index))
 
-            plot = (entry.get("plot") or "").replace("\n", " ").strip()
-            if len(plot) > 56:
-                plot = plot[:53].rstrip() + "..."
+            plot = (entry.get("plot") or "").replace("\\n", " ").strip()
+            if len(plot) > 82:
+                plot = plot[:79].rstrip() + "..."
             if plot:
                 desc = xbmcgui.ControlLabel(
-                    x + 4, y + 156, 190, 34, plot,
+                    x + 5, y + 171, 248, 28, plot,
                     textColor="0xFFBDB5CC", font="font10"
                 )
                 self._add(desc, True)
@@ -206,13 +230,13 @@ class ILPlayWindow(xbmcgui.WindowDialog):
         total_pages = max(1, (len(self.current_items) + ITEMS_PER_PAGE - 1) // ITEMS_PER_PAGE)
         if total_pages > 1:
             self._add(xbmcgui.ControlLabel(
-                770, 646, 180, 24,
+                790, 630, 180, 24,
                 "Página {} de {}".format(self.page_index + 1, total_pages),
                 textColor="0xFFD0C8DA", font="font10"
             ), True)
             if self.page_index > 0:
                 previous = xbmcgui.ControlButton(
-                    940, 638, 112, 34, "‹ ANTERIOR",
+                    965, 622, 112, 34, "‹ ANTERIOR",
                     focusTexture="", noFocusTexture="",
                     textColor="0xFFEDE8F7", focusedColor="0xFFCB9BFF",
                     font="font10", alignment=2
@@ -221,7 +245,7 @@ class ILPlayWindow(xbmcgui.WindowDialog):
                 self.page_buttons.append((previous.getId(), -1))
             if self.page_index < total_pages - 1:
                 following = xbmcgui.ControlButton(
-                    1060, 638, 120, 34, "PRÓXIMA ›",
+                    1080, 622, 120, 34, "PRÓXIMA ›",
                     focusTexture="", noFocusTexture="",
                     textColor="0xFFEDE8F7", focusedColor="0xFFCB9BFF",
                     font="font10", alignment=2
