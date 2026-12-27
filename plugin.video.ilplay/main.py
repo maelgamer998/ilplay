@@ -217,7 +217,7 @@ class ILPlayWindow(xbmcgui.WindowDialog):
             self._add(button, True)
             self.card_buttons.append((button.getId(), item_index))
 
-            plot = (entry.get("plot") or "").replace("\\n", " ").strip()
+            plot = (entry.get("plot") or "").replace("\n", " ").strip()
             if len(plot) > 82:
                 plot = plot[:79].rstrip() + "..."
             if plot:
