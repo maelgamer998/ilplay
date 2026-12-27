@@ -1,0 +1,4 @@
+IL PLAY - Repositório
+Versão 1.0.0
+- Lançamento do repositório IL PLAY.
+- Instala e atualiza o add-on de vídeo IL PLAY pelo Kodi.
