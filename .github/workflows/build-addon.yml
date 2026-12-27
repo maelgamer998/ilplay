@@ -28,6 +28,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import ast
+          import zipfile
           import xml.etree.ElementTree as ET
           for path in ("plugin.video.ilplay/main.py", "plugin.video.ilplay/resources/lib/brazuca_backend.py"):
               with open(path, encoding="utf-8") as source:
@@ -35,7 +36,10 @@ jobs:
           addon = ET.parse("plugin.video.ilplay/addon.xml").getroot()
           assert addon.attrib.get("id") == "plugin.video.ilplay"
           assert addon.attrib.get("version") == "2.1.4"
-          print("Arquivos Python e addon.xml validados.")
+          catalog = ET.parse("addons.xml").getroot()
+          plugin = next(item for item in catalog.findall("addon") if item.attrib.get("id") == "plugin.video.ilplay")
+          assert plugin.attrib.get("version") == "2.1.4"
+          print("Arquivos Python e metadados validados.")
           PY
 
       - name: Build addon ZIP
@@ -52,6 +56,13 @@ jobs:
                           continue
                       path = os.path.join(current, name)
                       archive.write(path, path.replace(os.sep, "/"))
+          with zipfile.ZipFile(output) as archive:
+              names = set(archive.namelist())
+              addon_path = "plugin.video.ilplay/addon.xml"
+              assert addon_path in names, "ZIP sem a pasta raiz correta do addon"
+              packaged = ET.fromstring(archive.read(addon_path))
+              assert packaged.attrib.get("version") == "2.1.4"
+          print("ZIP 2.1.4 criado e validado.")
           PY
           md5sum addons.xml | awk '{print $1}' > addons.xml.md5
 
