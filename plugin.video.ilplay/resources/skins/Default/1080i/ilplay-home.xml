@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IL PLAY 2.3.0 - inicial Smart TV: menu lateral + tiles (1920x1080, posicoes fixas) -->
+<window>
+    <defaultcontrol always="true">101</defaultcontrol>
+    <controls>
+        <control type="image" id="1">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture>overlay.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+        <control type="label">
+            <left>1360</left><top>40</top><width>500</width><height>56</height>
+            <align>right</align><font>font30</font>
+            <textcolor>FFFFFFFF</textcolor><shadowcolor>FF000000</shadowcolor>
+            <label>$INFO[System.Time(hh:mm)]</label>
+        </control>
+        <control type="label">
+            <left>1360</left><top>100</top><width>500</width><height>38</height>
+            <align>right</align><font>font13</font>
+            <textcolor>FFD8CCFF</textcolor><shadowcolor>FF000000</shadowcolor>
+            <label>$INFO[System.Date]</label>
+        </control>
+
+        <!-- Menu lateral Smart TV (presente em todas as telas) -->
+        <control type="image">
+            <left>0</left><top>0</top><width>340</width><height>1080</height>
+            <texture>sidebar.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image" id="2">
+            <left>28</left><top>36</top><width>284</width><height>139</height>
+            <aspectratio align="center" aligny="center">keep</aspectratio>
+        </control>
+        <control type="button" id="101">
+            <left>28</left><top>220</top><width>284</width><height>64</height>
+            <texturefocus>menu-inicio-focus.png</texturefocus>
+            <texturenofocus>menu-inicio-normal.png</texturenofocus>
+            <label></label>
+            <onleft>101</onleft><onright>111</onright>
+            <onup>107</onup><ondown>102</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(101)">Focus</animation>
+        </control>
+        <control type="button" id="102">
+            <left>28</left><top>296</top><width>284</width><height>64</height>
+            <texturefocus>menu-filmes-focus.png</texturefocus>
+            <texturenofocus>menu-filmes-normal.png</texturenofocus>
+            <label></label>
+            <onleft>102</onleft><onright>111</onright>
+            <onup>101</onup><ondown>103</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(102)">Focus</animation>
+        </control>
+        <control type="button" id="103">
+            <left>28</left><top>372</top><width>284</width><height>64</height>
+            <texturefocus>menu-series-focus.png</texturefocus>
+            <texturenofocus>menu-series-normal.png</texturenofocus>
+            <label></label>
+            <onleft>103</onleft><onright>111</onright>
+            <onup>102</onup><ondown>104</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(103)">Focus</animation>
+        </control>
+        <control type="button" id="104">
+            <left>28</left><top>448</top><width>284</width><height>64</height>
+            <texturefocus>menu-tv-focus.png</texturefocus>
+            <texturenofocus>menu-tv-normal.png</texturenofocus>
+            <label></label>
+            <onleft>104</onleft><onright>111</onright>
+            <onup>103</onup><ondown>105</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(104)">Focus</animation>
+        </control>
+        <control type="button" id="105">
+            <left>28</left><top>524</top><width>284</width><height>64</height>
+            <texturefocus>menu-favoritos-focus.png</texturefocus>
+            <texturenofocus>menu-favoritos-normal.png</texturenofocus>
+            <label></label>
+            <onleft>105</onleft><onright>111</onright>
+            <onup>104</onup><ondown>106</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(105)">Focus</animation>
+        </control>
+        <control type="button" id="106">
+            <left>28</left><top>600</top><width>284</width><height>64</height>
+            <texturefocus>menu-busca-focus.png</texturefocus>
+            <texturenofocus>menu-busca-normal.png</texturenofocus>
+            <label></label>
+            <onleft>106</onleft><onright>111</onright>
+            <onup>105</onup><ondown>107</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(106)">Focus</animation>
+        </control>
+        <control type="button" id="107">
+            <left>28</left><top>676</top><width>284</width><height>64</height>
+            <texturefocus>menu-ajuda-focus.png</texturefocus>
+            <texturenofocus>menu-ajuda-normal.png</texturenofocus>
+            <label></label>
+            <onleft>107</onleft><onright>111</onright>
+            <onup>106</onup><ondown>101</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(107)">Focus</animation>
+        </control>
+        <control type="label">
+            <left>28</left><top>992</top><width>284</width><height>36</height>
+            <align>center</align><font>font13</font>
+            <textcolor>FFB9A8E8</textcolor>
+            <label>IL PLAY • 2.3.0</label>
+        </control>
+        <!-- Area principal: titulo dinamico conforme o foco -->
+        <control type="label" id="3">
+            <left>400</left><top>186</top><width>1200</width><height>74</height>
+            <font>font30</font>
+            <textcolor>FFFFFFFF</textcolor><shadowcolor>FF000000</shadowcolor>
+            <label>O que você quer assistir hoje?</label>
+        </control>
+        <control type="label" id="4">
+            <left>404</left><top>266</top><width>1300</width><height>44</height>
+            <font>font13</font>
+            <textcolor>FFD8CCFF</textcolor><shadowcolor>FF000000</shadowcolor>
+            <label>Destaques do IL PLAY para você</label>
+        </control>
+        <control type="button" id="111">
+            <left>400</left><top>360</top><width>436</width><height>260</height>
+            <texturefocus>card-filmes-focus.png</texturefocus>
+            <texturenofocus>card-filmes-normal.png</texturenofocus>
+            <label></label>
+            <onleft>101</onleft><onright>112</onright>
+            <onup>111</onup><ondown>114</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(111)">Focus</animation>
+        </control>
+        <control type="button" id="112">
+            <left>902</left><top>360</top><width>436</width><height>260</height>
+            <texturefocus>card-series-focus.png</texturefocus>
+            <texturenofocus>card-series-normal.png</texturenofocus>
+            <label></label>
+            <onleft>111</onleft><onright>113</onright>
+            <onup>112</onup><ondown>115</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(112)">Focus</animation>
+        </control>
+        <control type="button" id="113">
+            <left>1404</left><top>360</top><width>436</width><height>260</height>
+            <texturefocus>card-tv-focus.png</texturefocus>
+            <texturenofocus>card-tv-normal.png</texturenofocus>
+            <label></label>
+            <onleft>112</onleft><onright>101</onright>
+            <onup>113</onup><ondown>116</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(113)">Focus</animation>
+        </control>
+        <control type="button" id="114">
+            <left>400</left><top>650</top><width>436</width><height>260</height>
+            <texturefocus>card-favoritos-focus.png</texturefocus>
+            <texturenofocus>card-favoritos-normal.png</texturenofocus>
+            <label></label>
+            <onleft>101</onleft><onright>115</onright>
+            <onup>111</onup><ondown>114</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(114)">Focus</animation>
+        </control>
+        <control type="button" id="115">
+            <left>902</left><top>650</top><width>436</width><height>260</height>
+            <texturefocus>card-busca-focus.png</texturefocus>
+            <texturenofocus>card-busca-normal.png</texturenofocus>
+            <label></label>
+            <onleft>114</onleft><onright>116</onright>
+            <onup>112</onup><ondown>115</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(115)">Focus</animation>
+        </control>
+        <control type="button" id="116">
+            <left>1404</left><top>650</top><width>436</width><height>260</height>
+            <texturefocus>card-ajuda-focus.png</texturefocus>
+            <texturenofocus>card-ajuda-normal.png</texturenofocus>
+            <label></label>
+            <onleft>115</onleft><onright>101</onright>
+            <onup>113</onup><ondown>116</ondown>
+            <animation effect="zoom" center="auto" start="100" end="104" time="140" condition="Control.HasFocus(116)">Focus</animation>
+        </control>
+        <control type="label">
+            <left>400</left><top>1012</top><width>1440</width><height>40</height>
+            <align>center</align><font>font13</font>
+            <textcolor>FFD8CCFF</textcolor><shadowcolor>FF000000</shadowcolor>
+            <label>Setas navegam  •  OK abre  •  Voltar para sair</label>
+        </control>
+    </controls>
+</window>
