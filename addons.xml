@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addons>
+<addon id="repository.ilplay"
+       name="IL PLAY"
+       version="1.0.0"
+       provider-name="IL PLAY">
+    <extension point="xbmc.addon.repository" name="IL PLAY">
+        <!-- ============================================================
+             TROQUE O ENDEREÇO ABAIXO pelo endereço real da hospedagem.
+             Exemplo GitHub Pages: https://seuusuario.github.io/ilplay/
+             O jeito fácil: rode  python3 gerar.py https://seu-endereco/ilplay/
+             e ele grava as três URLs certas aqui automaticamente.
+             ============================================================ -->
+        <dir>
+            <info compressed="false">https://maelgamer998.github.io/ilplay/addons.xml</info>
+            <checksum>https://maelgamer998.github.io/ilplay/addons.xml.md5</checksum>
+            <datadir zip="true">https://maelgamer998.github.io/ilplay/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="pt_br">Repositório oficial IL PLAY para Kodi</summary>
+        <description lang="pt_br">Repositório IL PLAY: instala e mantém atualizado o add-on IL PLAY no seu Kodi. Depois de instalar este repositório, abra-o em &quot;Instalar do repositório&quot; e instale o add-on de vídeo IL PLAY.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+        <news>Versão 1.0.0 - Lançamento do repositório IL PLAY.</news>
+    </extension>
+</addon>
+<addon id="plugin.video.ilplay"
+       name="IL PLAY"
+       version="1.0.0"
+       provider-name="IL PLAY">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="main.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="pt_br">IL PLAY - seus vídeos em um só lugar</summary>
+        <description lang="pt_br">Add-on de vídeo IL PLAY com menu próprio em português: Início, Filmes, Séries, TV ao Vivo, Favoritos, Busca e Ajuda. Versão inicial com itens de exemplo; o conteúdo entra nas próximas atualizações pelo repositório IL PLAY.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+        <news>Versão 1.0.0 - Menu inicial do IL PLAY com categorias e itens de exemplo.</news>
+    </extension>
+</addon>
+</addons>
