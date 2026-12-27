@@ -1,0 +1,6 @@
+IL PLAY 2.1.3
+- Corrigido o caminho de importação dos módulos internos para evitar falha na inicialização.
+- Interface reorganizada com navegação lateral e grade de cards.
+- Melhorias na navegação por categorias, pastas e páginas.
+- Tratamento de erros e registros no kodi.log.
+- Ajustes no retorno ao menu e no envio de reprodução ao Kodi.

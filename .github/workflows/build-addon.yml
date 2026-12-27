@@ -1,0 +1,51 @@
+name: Build IL PLAY ZIP
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "plugin.video.ilplay/**"
+      - ".github/workflows/build-addon.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build addon ZIP
+        run: |
+          python3 - <<'PY'
+          import os
+          import zipfile
+
+          root = "plugin.video.ilplay"
+          output = os.path.join(root, "plugin.video.ilplay-2.1.3.zip")
+          with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
+              for current, dirs, files in os.walk(root):
+                  dirs[:] = [name for name in dirs if name != "__pycache__"]
+                  for name in sorted(files):
+                      if name.endswith(".zip") or name.endswith(".pyc"):
+                          continue
+                      path = os.path.join(current, name)
+                      archive.write(path, path.replace(os.sep, "/"))
+          PY
+          md5sum addons.xml | awk '{print $1}' > addons.xml.md5
+
+      - name: Commit package
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugin.video.ilplay/plugin.video.ilplay-2.1.3.zip addons.xml.md5
+          if ! git diff --cached --quiet; then
+            git commit -m "Build IL PLAY 2.1.3 ZIP [skip ci]"
+            git push
+          fi
