@@ -46,6 +46,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, zipfile
+          import xml.etree.ElementTree as ET
           root = "plugin.video.ilplay"
           output = os.path.join(root, "plugin.video.ilplay-2.1.4.zip")
           with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
