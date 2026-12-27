@@ -2,11 +2,13 @@
 """
 IL PLAY - add-on de video para Kodi (Matrix ou superior, Python 3).
 
-Telas proprias estilo app/streaming (logo no topo, relogio e cards
-grandes), com menu classico de pastas apenas como reserva se alguma
-tela falhar.
+Layout Smart TV forcado em todas as telas: menu lateral de
+categorias sempre visivel, cards pequenos com capa/logo em grade
+6x2, detalhes com capa grande e foco roxo/magenta. Menu classico
+de pastas apenas como reserva se alguma tela falhar.
 
-Versao 2.2.0: restauracao do IL PLAY original, sistema de conteudo proprio. O add-on le os arquivos
+Versao 2.3.0: layout Smart TV novo (menu lateral + cards pequenos).
+O add-on le os arquivos
 da pasta conteudo/ do repositorio do IL PLAY:
 
     conteudo/lista.m3u    -> canais da TV ao Vivo (playlist M3U)
@@ -240,8 +242,8 @@ def carregar_categoria(categoria_id):
     if categoria_id == "inicio":
         destaques = []
         for origem in ("filmes", "series", "tv"):
-            destaques.extend(carregar_categoria(origem)[:3])
-        return destaques[:8]
+            destaques.extend(carregar_categoria(origem)[:4])
+        return destaques[:12]
     arquivo = ARQUIVOS_CONTEUDO.get(categoria_id)
     if not arquivo:
         return []
@@ -406,7 +408,8 @@ def tocar(item):
 # navegacao roda num laco: home -> grade -> info -> voltar, sem
 # passar pela lista classica. O menu classico e so reserva.
 # ----------------------------------------------------------------------
-CARDS_HOME = {
+# Menu lateral Smart TV, presente (e clicavel) em todas as telas.
+MENU_LATERAL = {
     101: ("categoria", "inicio"),
     102: ("categoria", "filmes"),
     103: ("categoria", "series"),
@@ -414,6 +417,36 @@ CARDS_HOME = {
     105: ("categoria", "favoritos"),
     106: ("busca", ""),
     107: ("ajuda", ""),
+}
+# Tiles da area principal da tela inicial.
+TILES_HOME = {
+    111: ("categoria", "filmes"),
+    112: ("categoria", "series"),
+    113: ("categoria", "tv"),
+    114: ("categoria", "favoritos"),
+    115: ("busca", ""),
+    116: ("ajuda", ""),
+}
+# Titulo/descricao da home conforme o item em foco.
+HERO_HOME = {
+    101: ("O que você quer assistir hoje?",
+          "Destaques do IL PLAY para você"),
+    102: ("Filmes", "Catálogo de filmes da sua lista"),
+    103: ("Séries", "Temporadas e episódios da sua lista"),
+    104: ("TV ao Vivo", "Canais ao vivo da sua lista.m3u"),
+    105: ("Favoritos", "Seus filmes, séries e canais salvos"),
+    106: ("Busca", "Procure por título em todo o conteúdo"),
+    107: ("Ajuda", "Como usar e atualizar o IL PLAY"),
+    111: ("Filmes", "Catálogo de filmes da sua lista"),
+    112: ("Séries", "Temporadas e episódios da sua lista"),
+    113: ("TV ao Vivo", "Canais ao vivo da sua lista.m3u"),
+    114: ("Favoritos", "Seus filmes, séries e canais salvos"),
+    115: ("Busca", "Procure por título em todo o conteúdo"),
+    116: ("Ajuda", "Como usar e atualizar o IL PLAY"),
+}
+MENU_POR_SECAO = {
+    "inicio": 101, "filmes": 102, "series": 103, "tv": 104,
+    "favoritos": 105, "busca": 106, "ajuda": 107,
 }
 
 ACOES_FECHAR = {
@@ -425,7 +458,8 @@ ACOES_FECHAR = {
 }
 ACAO_CONTEXTO = 117  # ACTION_CONTEXT_MENU (menu/botao direito)
 
-ITENS_POR_PAGINA = 8
+ITENS_POR_PAGINA = 12  # grade 6x2 de cards pequenos
+COLUNAS_GRADE = 6
 
 
 class TelaBase(xbmcgui.WindowXMLDialog):
@@ -448,30 +482,38 @@ class TelaBase(xbmcgui.WindowXMLDialog):
 
 
 class TelaInicial(TelaBase):
-    """Tela inicial: cards grandes das categorias."""
+    """Tela inicial Smart TV: menu lateral + tiles das categorias."""
 
     def onInit(self):
         super().onInit()
         self.setFocusId(101)
 
+    def onFocus(self, control_id):
+        hero = HERO_HOME.get(control_id)
+        if hero:
+            self.getControl(3).setLabel(hero[0])
+            self.getControl(4).setLabel(hero[1])
+
     def onClick(self, control_id):
-        if control_id in CARDS_HOME:
-            self.escolha = CARDS_HOME[control_id]
+        escolha = MENU_LATERAL.get(control_id) or TILES_HOME.get(control_id)
+        if escolha:
+            self.escolha = escolha
             self.close()
 
 
 class TelaGrade(TelaBase):
-    """Grade 4x2 de itens (categoria, grupo, busca, favoritos...).
+    """Grade 6x2 de cards pequenos (categoria, grupo, busca...).
 
-    Cards 201-208 em posicoes fixas no XML, rotulos 211-218 e capas
-    221-228 sobre cada card. Botoes 401/402 paginam quando ha mais
-    de uma pagina; o indicador de pagina e o rotulo 6.
+    Cards 201-212 em posicoes fixas no XML, rotulos 221-232 e capas
+    241-252 sobre cada card. Menu lateral 101-107 troca de secao
+    direto; botoes 401/402 paginam; indicador de pagina e o rotulo 6.
     """
 
     def __init__(self, *args, **kwargs):
         self.titulo = kwargs.pop("titulo")
         self.descricao = kwargs.pop("descricao", "")
         self.itens = kwargs.pop("itens")
+        self.secao = kwargs.pop("secao", "inicio")
         super().__init__(*args, **kwargs)
         self.pagina = 0
 
@@ -494,8 +536,8 @@ class TelaGrade(TelaBase):
         total = len(da_pagina)
         for indice in range(ITENS_POR_PAGINA):
             controle = self.getControl(201 + indice)
-            rotulo = self.getControl(211 + indice)
-            capa = self.getControl(221 + indice)
+            rotulo = self.getControl(221 + indice)
+            capa = self.getControl(241 + indice)
             if indice >= total:
                 controle.setVisible(False)
                 rotulo.setVisible(False)
@@ -510,15 +552,19 @@ class TelaGrade(TelaBase):
                 capa.setVisible(True)
             else:
                 capa.setVisible(False)
-            linha, coluna = divmod(indice, 4)
-            na_linha = min(4, total - linha * 4)
-            esquerda = 201 + (indice - 1 if coluna else linha * 4 + na_linha - 1)
-            direita = 201 + (indice + 1 if coluna < na_linha - 1 else linha * 4)
-            acima = 201 + indice - 4 if linha else 201 + indice
-            if indice + 4 < total:
-                abaixo = 201 + indice + 4
+            linha, coluna = divmod(indice, COLUNAS_GRADE)
+            na_linha = min(COLUNAS_GRADE, total - linha * COLUNAS_GRADE)
+            menu_id = MENU_POR_SECAO.get(self.secao, 101)
+            # Esquerda na 1a coluna volta para o menu lateral.
+            esquerda = 201 + indice - 1 if coluna else menu_id
+            direita = 201 + (
+                indice + 1 if coluna < na_linha - 1 else linha * COLUNAS_GRADE
+            )
+            acima = 201 + indice - COLUNAS_GRADE if linha else 201 + indice
+            if indice + COLUNAS_GRADE < total:
+                abaixo = 201 + indice + COLUNAS_GRADE
             elif self.total_paginas > 1:
-                abaixo = 401 if coluna < 2 else 402
+                abaixo = 401 if coluna < 3 else 402
             else:
                 abaixo = 201 + indice
             controle.setNavigation(acima, abaixo, esquerda, direita)
@@ -532,8 +578,9 @@ class TelaGrade(TelaBase):
             )
             indicador.setVisible(True)
             # Dos botoes de pagina, para cima volta para a grade.
-            self.getControl(401).setNavigation(205, 401, 402, 402)
-            self.getControl(402).setNavigation(207, 402, 401, 401)
+            menu_id = MENU_POR_SECAO.get(self.secao, 101)
+            self.getControl(401).setNavigation(207, 401, menu_id, 402)
+            self.getControl(402).setNavigation(212, 402, 401, 402)
         else:
             indicador.setVisible(False)
 
@@ -544,6 +591,11 @@ class TelaGrade(TelaBase):
         return None
 
     def onClick(self, control_id):
+        if control_id in MENU_LATERAL:
+            acao, valor = MENU_LATERAL[control_id]
+            self.escolha = ("navegar", acao, valor)
+            self.close()
+            return
         if control_id == 401 and self.total_paginas > 1:
             self.pagina = (self.pagina - 1) % self.total_paginas
             self._preencher()
@@ -560,7 +612,7 @@ class TelaGrade(TelaBase):
     def onAction(self, action):
         if action.getId() == ACAO_CONTEXTO:
             foco = self.getFocusId()
-            item = self._item_do_controle(foco) if 201 <= foco <= 208 else None
+            item = self._item_do_controle(foco) if 201 <= foco <= 212 else None
             if item is not None and not item.get("subitens"):
                 ficou = alternar_favorito(item)
                 xbmcgui.Dialog().notification(
@@ -587,12 +639,15 @@ class TelaInfo(TelaBase):
         self.titulo = kwargs.pop("titulo")
         self.texto = kwargs.pop("texto")
         self.botoes = kwargs.pop("botoes", [("Voltar", "voltar")])
+        self.capa = kwargs.pop("capa", "")
+        self.secao = kwargs.pop("secao", "ajuda")
         super().__init__(*args, **kwargs)
 
     def onInit(self):
         super().onInit()
         self.getControl(3).setLabel(self.titulo)
         self.getControl(4).setLabel(self.texto)
+        self.getControl(5).setImage(self.capa or ICON)
         # Com um botao so, usa o do meio (centralizado no painel).
         if len(self.botoes) == 1:
             self._controles = [302]
@@ -602,17 +657,32 @@ class TelaInfo(TelaBase):
             self._controles = [301, 302, 303]
         for indice in range(3):
             self.getControl(301 + indice).setVisible(False)
+        menu_id = MENU_POR_SECAO.get(self.secao, 107)
         for indice, control_id in enumerate(self._controles):
             controle = self.getControl(control_id)
             controle.setLabel(self.botoes[indice][0])
             controle.setVisible(True)
-            esquerda = self._controles[(indice - 1) % len(self.botoes)]
+            # Esquerda no 1o botao vai para o menu lateral.
+            esquerda = (
+                menu_id if indice == 0 else self._controles[indice - 1]
+            )
             direita = self._controles[(indice + 1) % len(self.botoes)]
             controle.setNavigation(control_id, control_id, esquerda, direita)
+        # Do menu lateral, direita volta para o 1o botao visivel.
+        for menu_controle in MENU_LATERAL:
+            acima = 101 + (menu_controle - 102) % 7
+            abaixo = 101 + (menu_controle - 100) % 7
+            self.getControl(menu_controle).setNavigation(
+                acima, abaixo, menu_controle, self._controles[0]
+            )
         self.setFocusId(self._controles[0])
 
     def onClick(self, control_id):
-        if control_id in self._controles:
+        if control_id in MENU_LATERAL:
+            acao, valor = MENU_LATERAL[control_id]
+            self.escolha = ("navegar", acao, valor)
+            self.close()
+        elif control_id in self._controles:
             indice = self._controles.index(control_id)
             self.escolha = (self.botoes[indice][1], "")
             self.close()
@@ -639,10 +709,10 @@ def _grade(categoria_id):
             "descricao": texto_vazio,
             "tipo": "aviso",
         }]
-    return ("grade", titulo, descricao, itens)
+    return ("grade", titulo, descricao, itens, categoria_id)
 
 
-def _info_do_item(item):
+def _info_do_item(item, secao="inicio"):
     """Tela de detalhes do item, com Assistir/Favoritar quando cabe."""
     partes = []
     if item.get("genero"):
@@ -665,7 +735,16 @@ def _info_do_item(item):
             "favoritar",
         ))
     botoes.append(("Voltar", "voltar"))
-    return ("info_item", item, "\n\n".join(partes), botoes)
+    return ("info_item", item, "\n\n".join(partes), botoes, secao)
+
+
+def _pilha_para(acao, valor):
+    """Pilha nova ao trocar de secao pelo menu lateral."""
+    if acao == "categoria":
+        return [("home",), _grade(valor)]
+    if acao == "busca":
+        return [("home",), ("busca",)]
+    return [("home",), ("info", "IL PLAY - Ajuda", TEXTO_AJUDA, "ajuda")]
 
 
 def app(primeira_tela=None):
@@ -686,7 +765,7 @@ def app(primeira_tela=None):
                 elif acao == "busca":
                     pilha.append(("busca",))
                 elif acao == "ajuda":
-                    pilha.append(("info", "IL PLAY - Ajuda", TEXTO_AJUDA))
+                    pilha.append(("info", "IL PLAY - Ajuda", TEXTO_AJUDA, "ajuda"))
             elif atual[0] == "grade":
                 escolha = _mostrar(
                     TelaGrade(
@@ -697,10 +776,13 @@ def app(primeira_tela=None):
                         titulo=atual[1],
                         descricao=atual[2],
                         itens=atual[3],
+                        secao=atual[4],
                     )
                 )
                 if escolha is None:
                     pilha.pop()  # Voltar: retorna a tela anterior.
+                elif escolha[0] == "navegar":
+                    pilha = _pilha_para(escolha[1], escolha[2])
                 else:
                     item = escolha[1]
                     if item.get("subitens"):
@@ -709,9 +791,10 @@ def app(primeira_tela=None):
                             item["titulo"],
                             item.get("descricao", ""),
                             item["subitens"],
+                            atual[4],
                         ))
                     else:
-                        pilha.append(_info_do_item(item))
+                        pilha.append(_info_do_item(item, atual[4]))
             elif atual[0] == "busca":
                 pilha.pop()
                 termo = xbmcgui.Dialog().input(
@@ -732,6 +815,7 @@ def app(primeira_tela=None):
                             "Busca: {}".format(termo),
                             "{} resultado(s)".format(len(resultados)),
                             resultados,
+                            "busca",
                         ))
                     else:
                         pilha.append((
@@ -740,6 +824,7 @@ def app(primeira_tela=None):
                             'Nenhum resultado para "{}".\n\n'
                             "Confira se o conteúdo já foi preenchido "
                             "na pasta conteudo/ do repositório.".format(termo),
+                            "busca",
                         ))
             elif atual[0] == "info_item":
                 item = atual[1]
@@ -752,8 +837,13 @@ def app(primeira_tela=None):
                         titulo=item["titulo"],
                         texto=atual[2],
                         botoes=atual[3],
+                        capa=item.get("capa", ""),
+                        secao=atual[4],
                     )
                 )
+                if escolha and escolha[0] == "navegar":
+                    pilha = _pilha_para(escolha[1], escolha[2])
+                    continue
                 acao = escolha[0] if escolha else "voltar"
                 if acao == "assistir":
                     tocar(item)
@@ -771,11 +861,11 @@ def app(primeira_tela=None):
                         ICON,
                         3000,
                     )
-                    pilha[-1] = _info_do_item(item)  # atualiza o botao
+                    pilha[-1] = _info_do_item(item, atual[4])  # atualiza o botao
                 else:
                     pilha.pop()
             elif atual[0] == "info":
-                _mostrar(
+                escolha = _mostrar(
                     TelaInfo(
                         "ilplay-info.xml",
                         ADDON_PATH,
@@ -783,9 +873,13 @@ def app(primeira_tela=None):
                         "1080i",
                         titulo=atual[1],
                         texto=atual[2],
+                        secao=atual[3],
                     )
                 )
-                pilha.pop()
+                if escolha and escolha[0] == "navegar":
+                    pilha = _pilha_para(escolha[1], escolha[2])
+                else:
+                    pilha.pop()
     except Exception as erro:  # nunca quebra o add-on por causa da tela
         xbmc.log(
             "IL PLAY: tela do app falhou ({}), usando menu classico".format(erro),
@@ -798,8 +892,10 @@ def app(primeira_tela=None):
 
 TEXTO_AJUDA = (
     "Bem-vindo ao IL PLAY!\n\n"
-    "Use as setas do controle (ou o toque) para navegar pelos cards: "
-    "Início, Filmes, Séries, TV ao Vivo, Favoritos e Busca. "
+    "Use as setas do controle (ou o toque) para navegar: o menu "
+    "lateral troca de seção (Início, Filmes, Séries, TV ao Vivo, "
+    "Favoritos, Busca e Ajuda) e os cards pequenos mostram a capa "
+    "de cada filme, série ou canal. "
     "OK num item abre os detalhes, onde você pode Assistir e "
     "Favoritar; o botão de menu/contexto sobre um card também "
     "favorita. Voltar retorna à tela anterior.\n\n"
@@ -877,7 +973,7 @@ def roteador(paramstring):
     elif acao == "busca":
         app(("busca",))
     elif acao == "ajuda":
-        app(("info", "IL PLAY - Ajuda", TEXTO_AJUDA))
+        app(("info", "IL PLAY - Ajuda", TEXTO_AJUDA, "ajuda"))
     elif acao == "aviso":
         aviso(params.get("titulo", ""), params.get("texto", ""))
     elif acao == "classico":
