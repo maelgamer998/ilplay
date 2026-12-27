@@ -1,33 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.ilplay"
        name="IL PLAY"
-       version="2.0.0"
+       version="2.1.0"
        provider-name="IL PLAY">
   <requires>
-    <import addon="script.module.six"/>
-    <import addon="script.module.kodi-six"/>
-    <import addon="script.module.requests"/>
-    <import addon="script.module.simplejson"/>
-    <import addon="inputstream.ffmpegdirect" optional="true"/>
-    <import addon="script.module.inputstreamhelper" optional="true"/>
+    <import addon="xbmc.python" version="3.0.0"/>
   </requires>
-  <extension point="xbmc.python.pluginsource" library="default.py">
-    <provides>video</provides>
-  </extension>
+  <extension point="xbmc.python.script" library="main.py"/>
   <extension point="xbmc.addon.metadata">
-    <summary lang="pt_br">IL PLAY - TV, Filmes, Séries e muito mais</summary>
-    <description lang="pt_br">[B]IL PLAY[/B] é um agregador de conteúdo com interface completa. Assista TV ao vivo, filmes, séries, novelas e muito mais em um só lugar.[CR][CR]Este add-on apenas organiza e agrega links externos, da mesma forma que um buscador. Não hospedamos nenhum conteúdo.</description>
-    <disclaimer lang="pt_br">IL PLAY apenas agrega e organiza links externos. Não somos responsáveis pelos arquivos encontrados.</disclaimer>
+    <summary lang="pt_br">IL PLAY - interface própria para TV, filmes e séries</summary>
+    <description lang="pt_br">Interface independente do IL PLAY para navegar pelos catálogos de provedores instalados no Kodi. O BrazucaPlay Matrix atua como fornecedor de catálogo e reprodução. O IL PLAY não hospeda conteúdo.</description>
+    <disclaimer lang="pt_br">O IL PLAY apenas organiza conteúdos fornecidos por addons instalados pelo usuário.</disclaimer>
     <platform>all</platform>
     <license>MIT</license>
-    <reuselanguageinvoker>true</reuselanguageinvoker>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
-      <screenshot>resources/screenshots/home.jpg</screenshot>
-      <screenshot>resources/screenshots/movies.jpg</screenshot>
-      <screenshot>resources/screenshots/series.jpg</screenshot>
     </assets>
-    <news>[B]v2.0.0[/B] - Rebrand completo para IL PLAY. Interface e conteúdo unificados sob a marca IL PLAY.</news>
+    <news>[B]v2.1.0[/B] - Primeira etapa da interface independente em formato Script.</news>
   </extension>
 </addon>
