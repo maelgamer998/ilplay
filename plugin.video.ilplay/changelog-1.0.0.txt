@@ -1,5 +1,0 @@
-IL PLAY
-Versão 1.0.0
-- Menu inicial em português: Início, Filmes, Séries, TV ao Vivo,
-  Favoritos, Busca e Ajuda.
-- Itens de exemplo ("em breve"); o conteúdo entra nas próximas versões.
