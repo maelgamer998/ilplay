@@ -1,0 +1,5 @@
+IL PLAY 2.1.1
+- Interface independente em formato Script.
+- Menu lateral e cards em grade com paginação.
+- Consulta de catálogos do BrazucaPlay Matrix via JSON-RPC do Kodi.
+- Reprodução encaminhada ao provedor instalado pelo usuário.
