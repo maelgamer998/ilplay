@@ -1,0 +1,26 @@
+#EXTM3U
+# ============================================================
+# IL PLAY - lista de canais da TV ao Vivo (conteudo/lista.m3u)
+# ============================================================
+# Cada canal ocupa DUAS linhas:
+#
+#   #EXTINF:-1 tvg-logo="URL_DA_LOGO" group-title="Grupo",Nome do Canal
+#   https://endereco-do-stream-do-canal
+#
+# - tvg-logo .... (opcional) imagem/logo do canal que aparece no card
+# - group-title . (opcional) grupo do canal; com varios grupos, a
+#                 TV ao Vivo abre primeiro a tela de grupos
+# - Nome do Canal  o texto depois da virgula e o nome mostrado
+# - A linha seguinte e o link do stream (http/https, .m3u8 etc.)
+#
+# Linhas comecando com # sao comentarios e o IL PLAY ignora.
+# Para adicionar um canal de verdade, copie o modelo abaixo,
+# tire o # do comeco das duas linhas e troque pelos seus dados:
+#
+# #EXTINF:-1 tvg-logo="https://exemplo.com/logo.png" group-title="Meus canais",Meu Canal (exemplo)
+# https://exemplo.com/meu-canal.m3u8
+#
+# Depois salve e suba este arquivo no GitHub (pasta conteudo/).
+# O IL PLAY baixa a lista nova ao abrir a TV ao Vivo, sem precisar
+# de versao nova do add-on.
+# ============================================================
