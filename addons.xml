@@ -25,7 +25,7 @@
 </addon>
 <addon id="plugin.video.ilplay"
        name="IL PLAY"
-       version="2.2.0"
+       version="2.3.0"
        provider-name="IL PLAY">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -35,14 +35,14 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="pt_br">IL PLAY - seus vídeos em um só lugar</summary>
-        <description lang="pt_br">Add-on de vídeo IL PLAY com todas as telas em estilo app/streaming e sistema de conteúdo próprio: lê a pasta conteudo/ do repositório (lista.m3u para a TV ao Vivo, filmes.json e series.json), toca os itens, salva favoritos e busca nos títulos. Atualizar o catálogo é só trocar o arquivo no GitHub, sem nova versão do add-on.</description>
+        <description lang="pt_br">Add-on de vídeo IL PLAY com layout Smart TV (menu lateral e cards pequenos com capa) e sistema de conteúdo próprio: lê a pasta conteudo/ do repositório (lista.m3u para a TV ao Vivo, filmes.json e series.json), toca os itens, salva favoritos e busca nos títulos. Atualizar o catálogo é só trocar o arquivo no GitHub, sem nova versão do add-on.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
-        <news>Versão 2.2.0 - Restauração do IL PLAY original: sistema de conteúdo próprio (conteudo/lista.m3u, filmes.json e series.json), TV ao Vivo com grupos e logos, favoritos, busca e paginação. Sem dependências de terceiros.</news>
+        <news>Versão 2.3.0 - Layout Smart TV novo: menu lateral em todas as telas, cards pequenos com capa/logo em grade 6x2 (12 por página), detalhes com capa grande e foco roxo/magenta. Conteúdo próprio da pasta conteudo/, favoritos, busca e paginação preservados.</news>
     </extension>
 </addon>
 </addons>
