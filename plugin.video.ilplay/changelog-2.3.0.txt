@@ -1,0 +1,31 @@
+IL PLAY
+Versão 2.3.0
+- Layout Smart TV novo, forçado em todas as telas (sem lista
+  clássica no uso normal): menu lateral de categorias sempre
+  visível e clicável, nas cores da logo IL PLAY.
+- Tela inicial com menu lateral, título que acompanha o foco e
+  tiles das categorias.
+- Categorias em cards pequenos com capa (filmes/séries) e logo
+  (canais), grade 6x2 — 12 itens por página, com paginação.
+- Tela de detalhes com capa grande ao lado do título, descrição
+  e botões Assistir/Favoritar/Voltar.
+- Foco roxo/magenta bem visível em menus, cards e botões.
+- Tudo o resto preservado: conteúdo da pasta conteudo/
+  (lista.m3u, filmes.json, series.json), grupos de canais,
+  episódios, reprodução, favoritos salvos, busca e voltar
+  navegando entre as telas.
+
+Versão 2.2.0
+- Restauração do IL PLAY original.
+- TV ao Vivo lê conteudo/lista.m3u (grupos e logos dos canais).
+- Filmes e Séries leem conteudo/filmes.json e conteudo/series.json.
+- Favoritos, busca nos títulos e paginação nas grades.
+- Sem dependências de add-ons de terceiros: atualizar o catálogo é
+  só trocar o arquivo na pasta conteudo/ do repositório.
+
+Versão 1.3.0
+- Sistema de conteúdo próprio (lista.m3u, filmes.json, series.json),
+  favoritos de verdade, busca nos títulos e paginação.
+
+Versões 1.2.1 / 1.2.0 / 1.1.0 / 1.0.0
+- Interface estilo app/streaming e evoluções de layout.
