@@ -1,0 +1,88 @@
+IL PLAY - pasta conteudo/
+=========================
+
+Esta pasta guarda o CONTEÚDO do IL PLAY. O add-on baixa estes
+arquivos do repositório toda vez que abre as categorias:
+
+    https://maelgamer998.github.io/ilplay/conteudo/lista.m3u
+    https://maelgamer998.github.io/ilplay/conteudo/filmes.json
+    https://maelgamer998.github.io/ilplay/conteudo/series.json
+
+Para atualizar o catálogo, basta editar o arquivo e subir de novo
+no GitHub (na pasta conteudo/ do repositório ilplay). NÃO precisa
+de versão nova do add-on: quem usa o IL PLAY vê o conteúdo novo ao
+abrir a categoria (pode levar 1-2 minutos para o GitHub Pages
+atualizar).
+
+
+1) lista.m3u - canais da TV ao Vivo
+-----------------------------------
+Cada canal ocupa duas linhas:
+
+    #EXTINF:-1 tvg-logo="URL_DA_LOGO" group-title="Grupo",Nome do Canal
+    https://endereco-do-stream
+
+- tvg-logo (opcional): imagem/logo do canal mostrada no card.
+- group-title (opcional): grupo do canal. Com vários grupos, a
+  TV ao Vivo abre primeiro a tela de grupos e depois os canais.
+- O texto depois da vírgula é o nome do canal.
+- A linha seguinte é o link do stream (http/https; HLS .m3u8
+  funciona pelo player padrão do Kodi).
+- Linhas começando com # são comentários e são ignoradas.
+  O arquivo já vem com um modelo comentado para copiar.
+
+
+2) filmes.json - catálogo de filmes
+-----------------------------------
+Uma lista de itens entre colchetes. Cada filme:
+
+    {
+      "titulo": "Nome do filme",
+      "capa": "https://endereco-da-imagem-da-capa.jpg",
+      "link": "https://endereco-do-video",
+      "descricao": "Sinopse curta (opcional)",
+      "genero": "Ação (opcional)"
+    }
+
+- Separe os filmes com vírgula, menos depois do último.
+- capa é opcional: sem capa, o card usa a imagem padrão.
+- Sem link, o item abre só a tela de informações (não toca).
+- Cuidado com aspas e vírgulas: se o JSON ficar inválido, a
+  categoria aparece vazia no app.
+
+
+3) series.json - catálogo de séries
+-----------------------------------
+Igual ao filmes.json, mas uma série pode ter episódios:
+
+    {
+      "titulo": "Nome da série",
+      "capa": "https://endereco-da-capa.jpg",
+      "descricao": "Sinopse curta (opcional)",
+      "genero": "Drama (opcional)",
+      "temporadas": [
+        {
+          "numero": 1,
+          "episodios": [
+            { "titulo": "Episódio 1", "link": "https://..." },
+            { "titulo": "Episódio 2", "link": "https://..." }
+          ]
+        }
+      ]
+    }
+
+Ao abrir a série, o IL PLAY mostra os episódios em cards
+(ex.: "T1 - Episódio 1"). Também dá para usar uma lista simples
+"episodios": [ ... ] sem temporadas, ou um item simples com
+"link", igual a um filme.
+
+
+Favoritos e Busca
+-----------------
+- Favoritar: botão "Favoritar" na tela de detalhes do item, ou o
+  botão de menu/contexto do controle sobre o card. Os favoritos
+  ficam salvos no aparelho de cada pessoa.
+- Busca: procura pelo nome em canais, filmes e séries carregados.
+
+
+Use somente conteúdo seu ou que você tenha direito de usar.
