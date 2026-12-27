@@ -24,7 +24,7 @@ CATEGORIES = [
 
 
 class ILPlayWindow(xbmcgui.WindowDialog):
-    """Janela própria: menu lateral e cards horizontais de catálogo."""
+    """Janela própria do IL PLAY com menu lateral e cards em grade."""
 
     def __init__(self):
         super(ILPlayWindow, self).__init__()
@@ -32,6 +32,10 @@ class ILPlayWindow(xbmcgui.WindowDialog):
         self.history = []
         self.current_items = []
         self.current_title = "Início"
+        self.page_index = 0
+        self.dynamic_controls = []
+        self.card_buttons = []
+        self.page_buttons = []
         self._build()
         self._show_home()
 
@@ -40,7 +44,7 @@ class ILPlayWindow(xbmcgui.WindowDialog):
         self.addControl(xbmcgui.ControlImage(0, 0, 1280, 720, FANART))
         self.addControl(xbmcgui.ControlLabel(
             54, 30, 220, 78, "IL PLAY",
-            textColor="0xFFFFFFFF", font="font36"
+            textColor="0xFFFFFFFF", font="font30"
         ))
         self.addControl(xbmcgui.ControlLabel(
             285, 48, 650, 34, "SEU ENTRETENIMENTO EM UM SÓ LUGAR",
@@ -69,25 +73,12 @@ class ILPlayWindow(xbmcgui.WindowDialog):
             y += 56
 
         self.page_title = xbmcgui.ControlLabel(
-            340, 138, 820, 48, "Destaques",
+            340, 138, 820, 48, "Explore o IL PLAY",
             textColor="0xFFFFFFFF", font="font20"
         )
         self.addControl(self.page_title)
-
-        self.content_list = xbmcgui.ControlList(
-            330, 205, 900, 410,
-            buttonTexture="", buttonFocusTexture="",
-            itemTextXOffset=12, itemTextYOffset=12,
-            itemHeight=330, space=22,
-            imageWidth=178, imageHeight=250,
-            alignmentY=0, font="font13",
-            textColor="0xFFE8E5F0", selectedColor="0xFFFFFFFF",
-            orientation=1
-        )
-        self.addControl(self.content_list)
-
         self.status = xbmcgui.ControlLabel(
-            340, 660, 870, 30, "Preparando catálogo...",
+            340, 682, 870, 24, "Preparando catálogo...",
             textColor="0xFFB8B2C5", font="font11"
         )
         self.addControl(self.status)
@@ -96,39 +87,113 @@ class ILPlayWindow(xbmcgui.WindowDialog):
     def _set_status(self, message):
         self.status.setLabel(message)
 
+    def _clear_dynamic_controls(self):
+        for control in self.dynamic_controls:
+            try:
+                self.removeControl(control)
+            except Exception:
+                pass
+        self.dynamic_controls = []
+        self.card_buttons = []
+        self.page_buttons = []
+
     def _show_home(self):
         self.current_title = "Início"
         self.page_title.setLabel("Explore o IL PLAY")
+        self.page_index = 0
         self.current_items = [
-            {"label": label, "category": key, "thumbnail": ICON, "plot": "Abrir catálogo de " + label.lower()}
+            {
+                "label": label,
+                "category": key,
+                "thumbnail": ICON,
+                "plot": "Abrir catálogo de " + label.lower()
+            }
             for label, key in CATEGORIES
         ]
-        self._render_items()
+        self._render_cards()
         self._set_status("Interface IL PLAY • Catálogos fornecidos pelo BrazucaPlay")
 
-    def _render_items(self):
-        self.content_list.reset()
-        for entry in self.current_items:
-            label = entry.get("label") or "Sem título"
-            item = xbmcgui.ListItem(label=label)
+    def _render_cards(self):
+        self._clear_dynamic_controls()
+        start = self.page_index * 6
+        visible = self.current_items[start:start + 6]
+
+        if not visible:
+            empty = xbmcgui.ControlLabel(
+                340, 230, 800, 60, "Nenhum conteúdo encontrado nesta categoria.",
+                textColor="0xFFE8E5F0", font="font16"
+            )
+            self.addControl(empty)
+            self.dynamic_controls.append(empty)
+
+        for local_index, entry in enumerate(visible):
+            item_index = start + local_index
+            column = local_index % 3
+            row = local_index // 3
+            x = 340 + column * 292
+            y = 205 + row * 220
+
             art = entry.get("thumbnail") or ICON
-            item.setArt({"thumb": art, "icon": art, "poster": art, "fanart": FANART})
-            plot = entry.get("plot") or ""
+            image = xbmcgui.ControlImage(x, y, 258, 142, art)
+            self.addControl(image)
+            self.dynamic_controls.append(image)
+
+            label = entry.get("label") or "Sem título"
+            button = xbmcgui.ControlButton(
+                x, y + 145, 258, 38, label,
+                focusTexture="", noFocusTexture="",
+                textColor="0xFFEDE8F7", focusedColor="0xFFCB9BFF",
+                font="font13", alignment=2
+            )
+            self.addControl(button)
+            self.dynamic_controls.append(button)
+            self.card_buttons.append((button.getId(), item_index))
+
+            plot = (entry.get("plot") or "").replace("\n", " ").strip()
+            if len(plot) > 62:
+                plot = plot[:59].rstrip() + "..."
             if plot:
-                item.setInfo("video", {"title": label, "plot": plot})
-            self.content_list.addItem(item)
-        if not self.current_items:
-            self.content_list.addItem(xbmcgui.ListItem("Nenhum item encontrado."))
+                description = xbmcgui.ControlLabel(
+                    x + 4, y + 184, 250, 30, plot,
+                    textColor="0xFFBDB5CC", font="font10"
+                )
+                self.addControl(description)
+                self.dynamic_controls.append(description)
+
+        total_pages = max(1, (len(self.current_items) + 5) // 6)
+        if total_pages > 1:
+            if self.page_index > 0:
+                previous = xbmcgui.ControlButton(
+                    870, 635, 150, 36, "‹  ANTERIOR",
+                    focusTexture="", noFocusTexture="",
+                    textColor="0xFFEDE8F7", focusedColor="0xFFCB9BFF",
+                    font="font12", alignment=2
+                )
+                self.addControl(previous)
+                self.dynamic_controls.append(previous)
+                self.page_buttons.append((previous.getId(), -1))
+            if self.page_index < total_pages - 1:
+                following = xbmcgui.ControlButton(
+                    1030, 635, 150, 36, "PRÓXIMO  ›",
+                    focusTexture="", noFocusTexture="",
+                    textColor="0xFFEDE8F7", focusedColor="0xFFCB9BFF",
+                    font="font12", alignment=2
+                )
+                self.addControl(following)
+                self.dynamic_controls.append(following)
+                self.page_buttons.append((following.getId(), 1))
 
     def _open_category(self, key, label):
         try:
             self.current_title = label
             self.page_title.setLabel(label)
+            self.page_index = 0
             self._set_status("Carregando " + label + "...")
             self.current_items = self.backend.open_category(key)
-            self._render_items()
+            self._render_cards()
             self._set_status("{} • {} itens".format(label, len(self.current_items)))
-            self.setFocus(self.content_list)
+            if self.card_buttons:
+                self.setFocus(self.getControl(self.card_buttons[0][0]))
         except ProviderError as exc:
             self._set_status("Falha ao carregar o catálogo.")
             xbmcgui.Dialog().ok("IL PLAY", str(exc))
@@ -136,27 +201,23 @@ class ILPlayWindow(xbmcgui.WindowDialog):
     def _open_entry(self, entry):
         try:
             if entry.get("category"):
-                key = entry["category"]
-                label = entry["label"]
-                self._open_category(key, label)
+                self._open_category(entry["category"], entry["label"])
             elif entry.get("is_folder"):
-                self.history.append((self.current_title, self.current_items))
+                self.history.append((self.current_title, self.current_items, self.page_index))
                 self.current_title = entry.get("label", "Catálogo")
                 self.page_title.setLabel(self.current_title)
+                self.page_index = 0
                 self._set_status("Abrindo " + self.current_title + "...")
                 self.current_items = self.backend.open_path(entry["file"])
-                self._render_items()
+                self._render_cards()
                 self._set_status("{} • {} itens".format(self.current_title, len(self.current_items)))
+                if self.card_buttons:
+                    self.setFocus(self.getControl(self.card_buttons[0][0]))
             else:
                 # O plugin fornecedor recebe a solicitação e resolve o stream.
                 xbmc.Player().play(entry["file"])
         except ProviderError as exc:
             xbmcgui.Dialog().ok("IL PLAY", str(exc))
-
-    def _activate_selected(self):
-        index = self.content_list.getSelectedPosition()
-        if 0 <= index < len(self.current_items):
-            self._open_entry(self.current_items[index])
 
     def onClick(self, control_id):
         for button_id, key, label in self.category_buttons:
@@ -164,24 +225,32 @@ class ILPlayWindow(xbmcgui.WindowDialog):
                 self.history = []
                 self._open_category(key, label)
                 return
-        if control_id == self.content_list.getId():
-            self._activate_selected()
+
+        for button_id, item_index in self.card_buttons:
+            if control_id == button_id and 0 <= item_index < len(self.current_items):
+                self._open_entry(self.current_items[item_index])
+                return
+
+        for button_id, direction in self.page_buttons:
+            if control_id == button_id:
+                self.page_index += direction
+                self._render_cards()
+                if self.card_buttons:
+                    self.setFocus(self.getControl(self.card_buttons[0][0]))
+                return
 
     def onAction(self, action):
         action_id = action.getId()
-        # Back, Previous Menu e Stop.
         if action_id in (9, 10, 13, 92, 216):
             if self.history:
-                self.current_title, self.current_items = self.history.pop()
+                self.current_title, self.current_items, self.page_index = self.history.pop()
                 self.page_title.setLabel(self.current_title)
-                self._render_items()
+                self._render_cards()
                 self._set_status("{} • {} itens".format(self.current_title, len(self.current_items)))
             elif self.current_title != "Início":
                 self._show_home()
             else:
                 self.close()
-        elif action_id == 7 and self.getFocus() == self.content_list:
-            self._activate_selected()
 
 
 def run():
