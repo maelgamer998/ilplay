@@ -31,7 +31,7 @@
 </addon>
 <addon id="plugin.video.ilplay"
        name="IL PLAY"
-       version="1.1.0"
+       version="1.2.0"
        provider-name="IL PLAY">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -41,14 +41,14 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="pt_br">IL PLAY - seus vídeos em um só lugar</summary>
-        <description lang="pt_br">Add-on de vídeo IL PLAY com tela própria estilo app/streaming: logo no topo e cards grandes de Início, Filmes, Séries, TV ao Vivo, Favoritos, Busca e Ajuda. Itens de exemplo por enquanto; o conteúdo entra nas próximas atualizações pelo repositório IL PLAY.</description>
+        <description lang="pt_br">Add-on de vídeo IL PLAY com todas as telas em estilo app/streaming: logo no topo, relógio e cards grandes na inicial e dentro de cada categoria (Início, Filmes, Séries, TV ao Vivo, Favoritos, Busca e Ajuda). Itens de exemplo por enquanto; o conteúdo entra nas próximas atualizações pelo repositório IL PLAY.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
-        <news>Versão 1.1.0 - Novo layout estilo app: logo no topo, cards grandes das categorias e navegação com controle, mouse e toque.</news>
+        <news>Versão 1.2.0 - Todas as telas no mesmo estilo do app: categorias com cards grandes, busca e ajuda em telas próprias, sem cair na lista clássica do Kodi.</news>
     </extension>
 </addon>
 </addons>
