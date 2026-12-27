@@ -31,7 +31,7 @@
 </addon>
 <addon id="plugin.video.ilplay"
        name="IL PLAY"
-       version="1.2.1"
+       version="1.3.0"
        provider-name="IL PLAY">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -41,14 +41,14 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="pt_br">IL PLAY - seus vídeos em um só lugar</summary>
-        <description lang="pt_br">Add-on de vídeo IL PLAY com todas as telas em estilo app/streaming: logo no topo, relógio e cards grandes na inicial e dentro de cada categoria (Início, Filmes, Séries, TV ao Vivo, Favoritos, Busca e Ajuda). Itens de exemplo por enquanto; o conteúdo entra nas próximas atualizações pelo repositório IL PLAY.</description>
+        <description lang="pt_br">Add-on de vídeo IL PLAY com todas as telas em estilo app/streaming e sistema de conteúdo próprio: lê a pasta conteudo/ do repositório (lista.m3u para a TV ao Vivo, filmes.json e series.json), toca os itens, salva favoritos e busca nos títulos. Atualizar o catálogo é só trocar o arquivo no GitHub, sem nova versão do add-on.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
-        <news>Versão 1.2.1 - Correção da tela de categoria: cards em grade fixa 4x2, sem sobreposição, com o nome do item inteiro e legível dentro do card.</news>
+        <news>Versão 1.3.0 - Sistema de conteúdo próprio: TV ao Vivo lê conteudo/lista.m3u (com grupos e logos), Filmes e Séries leem conteudo/filmes.json e conteudo/series.json (com episódios), clicar toca o item, favoritos de verdade, busca nos títulos e paginação nas grades.</news>
     </extension>
 </addon>
 </addons>
