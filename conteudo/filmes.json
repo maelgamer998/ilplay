@@ -1,0 +1,16 @@
+[
+  {
+    "capa": "",
+    "descricao": "Item fictício só para mostrar o formato. Edite conteudo/filmes.json no GitHub e coloque título, capa e link dos seus filmes.",
+    "genero": "Exemplo",
+    "link": "",
+    "titulo": "Filme de exemplo (troque pelo seu)"
+  },
+  {
+    "capa": "",
+    "descricao": "O campo link é o endereço do vídeo (http/https). Sem link, o item abre só a tela de informações.",
+    "genero": "Exemplo",
+    "link": "",
+    "titulo": "Outro filme (exemplo)"
+  }
+]
