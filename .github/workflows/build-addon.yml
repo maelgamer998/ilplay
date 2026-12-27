@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-ilplay-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   package:
     runs-on: ubuntu-latest
@@ -58,5 +62,6 @@ jobs:
           git add plugin.video.ilplay/plugin.video.ilplay-2.1.4.zip addons.xml.md5
           if ! git diff --cached --quiet; then
             git commit -m "Build IL PLAY 2.1.4 ZIP [skip ci]"
+            git pull --rebase origin main
             git push
           fi
