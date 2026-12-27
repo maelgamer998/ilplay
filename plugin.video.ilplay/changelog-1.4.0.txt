@@ -1,0 +1,20 @@
+IL PLAY
+Versão 1.4.0
+- Modo híbrido com BrazucaPlay.
+- A interface (tela inicial, cards, navegação) continua 100% do IL PLAY.
+- Ao clicar em Filmes, Séries ou TV ao Vivo, o IL PLAY abre
+  automaticamente o BrazucaPlay (plugin.video.BrazucaPlay.Matrix),
+  que fornece o conteúdo real (TV, filmes, séries, novelas etc.).
+- Não é mais necessário manter lista.m3u / filmes.json / series.json
+  para o uso principal.
+- Favoritos e Busca continuam no IL PLAY.
+- Se o BrazucaPlay não estiver instalado, o app mostra um aviso claro
+  com a fonte de instalação.
+- O sistema antigo de conteúdo local permanece como reserva.
+
+Versão 1.3.0
+- Sistema de conteúdo próprio (lista.m3u, filmes.json, series.json).
+- Favoritos, busca e paginação.
+
+Versão 1.2.1 / 1.2.0 / 1.1.0 / 1.0.0
+- Interface estilo app e evoluções de layout.
