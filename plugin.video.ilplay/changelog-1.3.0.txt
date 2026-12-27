@@ -1,0 +1,50 @@
+IL PLAY
+Versão 1.3.0
+- Sistema de conteúdo próprio: o add-on lê a pasta conteudo/ do
+  repositório IL PLAY ao abrir as categorias.
+- TV ao Vivo lê conteudo/lista.m3u (playlist M3U com grupos e
+  logos dos canais); com vários grupos, abre primeiro os grupos.
+- Filmes lê conteudo/filmes.json e Séries lê conteudo/series.json,
+  com capa, descrição, gênero e episódios por temporada.
+- Clicar num item abre os detalhes com botão Assistir, que toca
+  o link no player do Kodi (http/https, HLS .m3u8 incluso).
+- Favoritos de verdade: botão Favoritar na tela do item ou botão
+  de menu/contexto sobre o card; fica salvo no perfil do add-on.
+- Busca de verdade nos títulos de canais, filmes e séries.
+- Paginação nas grades (Anterior/Próxima e indicador de página)
+  para categorias com muitos itens.
+- Atualizar o catálogo = trocar o arquivo na pasta conteudo/ do
+  GitHub, sem nova versão do add-on. O conteudo/LEIA-ME.txt
+  explica o formato de cada arquivo.
+
+Versão 1.2.1
+- Correção da tela de categoria: os cards agora ficam em grade
+  fixa 4x2 (mesmo padrão da tela inicial), sem se sobrepor no
+  canto da tela.
+- Nome do item inteiro e legível dentro do card, sem corte.
+- Categorias com poucos itens alinham os cards à esquerda.
+- Fonte Poppins nos textos dos cards da tela inicial
+  (títulos e subtítulos redesenhados).
+
+Versão 1.2.0
+- Todas as telas no mesmo estilo do app: ao entrar numa categoria,
+  os itens aparecem como cards grandes sobre a fanart, com logo,
+  relógio e o título da categoria em destaque.
+- Clicar num item abre o aviso/descrição dele numa tela do app.
+- Busca mostra o resultado em tela própria e Ajuda virou tela do
+  app com botão Voltar.
+- Navegação completa sem lista clássica: inicial -> categoria ->
+  voltar -> inicial; voltar na inicial sai do add-on.
+- Menu clássico mantido só como reserva automática se alguma tela
+  personalizada falhar.
+
+Versão 1.1.0
+- Novo layout estilo app/streaming: tela própria com a fanart de fundo,
+  logo no topo, relógio/data e cards grandes das categorias
+  (Início, Filmes, Séries, TV ao Vivo, Favoritos, Busca e Ajuda),
+  navegável com controle remoto, mouse e toque.
+- Card em foco destacado com borda roxa e leve zoom.
+
+Versão 1.0.0
+- Menu inicial em português: Início, Filmes, Séries, TV ao Vivo,
+  Favoritos, Busca e Ajuda.
