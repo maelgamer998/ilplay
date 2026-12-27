@@ -1,0 +1,6 @@
+IL PLAY 2.1.4
+- Interface Smart TV renovada em resolução de referência 1280x720.
+- Navegação lateral otimizada para controle remoto.
+- Grade de catálogo ampliada e reorganizada em três colunas.
+- Mantida a integração com o BrazucaPlay Matrix para catálogos e reprodução.
+- Mantidos o histórico de navegação, paginação e retorno ao início.
