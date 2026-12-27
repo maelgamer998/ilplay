@@ -1,0 +1,34 @@
+IL PLAY
+Versão 1.2.1
+- Correção da tela de categoria: os cards agora ficam em grade
+  fixa 4x2 (mesmo padrão da tela inicial), sem se sobrepor no
+  canto da tela.
+- Nome do item inteiro e legível dentro do card, sem corte.
+- Categorias com poucos itens alinham os cards à esquerda.
+- Fonte Poppins nos textos dos cards da tela inicial
+  (títulos e subtítulos redesenhados).
+
+Versão 1.2.0
+- Todas as telas no mesmo estilo do app: ao entrar numa categoria,
+  os itens aparecem como cards grandes sobre a fanart, com logo,
+  relógio e o título da categoria em destaque.
+- Clicar num item abre o aviso/descrição dele numa tela do app.
+- Busca mostra o resultado em tela própria e Ajuda virou tela do
+  app com botão Voltar.
+- Navegação completa sem lista clássica: inicial -> categoria ->
+  voltar -> inicial; voltar na inicial sai do add-on.
+- Menu clássico mantido só como reserva automática se alguma tela
+  personalizada falhar.
+- Itens de exemplo ("em breve"); o conteúdo entra nas próximas versões.
+
+Versão 1.1.0
+- Novo layout estilo app/streaming: tela própria com a fanart de fundo,
+  logo no topo, relógio/data e cards grandes das categorias
+  (Início, Filmes, Séries, TV ao Vivo, Favoritos, Busca e Ajuda),
+  navegável com controle remoto, mouse e toque.
+- Card em foco destacado com borda roxa e leve zoom.
+
+Versão 1.0.0
+- Menu inicial em português: Início, Filmes, Séries, TV ao Vivo,
+  Favoritos, Busca e Ajuda.
+- Itens de exemplo ("em breve"); o conteúdo entra nas próximas versões.
