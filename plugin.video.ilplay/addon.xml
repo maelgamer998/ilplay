@@ -17,6 +17,6 @@
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
-    <news>[B]v2.1.0[/B] - Primeira etapa da interface independente em formato Script.</news>
+    <news>[B]v2.1.0[/B] - Interface independente, navegação por categorias e integração de catálogo via JSON-RPC.</news>
   </extension>
 </addon>
