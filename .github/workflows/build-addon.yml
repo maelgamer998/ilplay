@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "plugin.video.ilplay/**"
+      - "addons.xml"
       - ".github/workflows/build-addon.yml"
   workflow_dispatch:
 
