@@ -31,7 +31,7 @@
 </addon>
 <addon id="plugin.video.ilplay"
        name="IL PLAY"
-       version="1.2.0"
+       version="1.2.1"
        provider-name="IL PLAY">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -48,7 +48,7 @@
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
-        <news>Versão 1.2.0 - Todas as telas no mesmo estilo do app: categorias com cards grandes, busca e ajuda em telas próprias, sem cair na lista clássica do Kodi.</news>
+        <news>Versão 1.2.1 - Correção da tela de categoria: cards em grade fixa 4x2, sem sobreposição, com o nome do item inteiro e legível dentro do card.</news>
     </extension>
 </addon>
 </addons>
