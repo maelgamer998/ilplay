@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.ilplay" name="IL PLAY" version="2.1.4" provider-name="IL PLAY">
+<addon id="plugin.video.ilplay"
+       name="IL PLAY"
+       version="2.2.0"
+       provider-name="IL PLAY">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="repository.BrazucaPlay" version="1.5"/>
-        <import addon="plugin.video.BrazucaPlay.Matrix" version="2.1.4"/>
     </requires>
-    <extension point="xbmc.python.script" library="main.py"/>
+    <extension point="xbmc.python.pluginsource" library="main.py">
+        <provides>video</provides>
+    </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="pt_br">IL PLAY - sua central de entretenimento</summary>
-        <description lang="pt_br">Interface própria do IL PLAY para navegar por TV ao vivo, filmes, séries, desenhos, animes, doramas e novelas. Catálogos e reprodução fornecidos pelo BrazucaPlay Matrix.</description>
-        <disclaimer lang="pt_br">Requer o provedor BrazucaPlay Matrix instalado e ativado.</disclaimer>
+        <summary lang="pt_br">IL PLAY - seus vídeos em um só lugar</summary>
+        <description lang="pt_br">Add-on de vídeo IL PLAY com todas as telas em estilo app/streaming e sistema de conteúdo próprio: lê a pasta conteudo/ do repositório (lista.m3u para a TV ao Vivo, filmes.json e series.json), toca os itens, salva favoritos e busca nos títulos. Atualizar o catálogo é só trocar o arquivo no GitHub, sem nova versão do add-on.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
-        <news>v2.1.4 - Interface Smart TV renovada, navegação otimizada e integração com BrazucaPlay Matrix revisada.</news>
+        <news>Versão 2.2.0 - Restauração do IL PLAY original: sistema de conteúdo próprio (conteudo/lista.m3u, filmes.json e series.json), TV ao Vivo com grupos e logos, favoritos, busca e paginação. Sem dependências de terceiros.</news>
     </extension>
 </addon>
