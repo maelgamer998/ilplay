@@ -180,7 +180,7 @@ class ILPlayWindow(xbmcgui.WindowDialog):
             x = 338 + column * 220
             y = 220 + row * 208
             art = entry.get("thumbnail") or ICON
-            if art and os.path.exists(art):
+            if art:
                 image = xbmcgui.ControlImage(x + 4, y, 190, 112, art)
                 self._add(image, True)
             label = (entry.get("label") or "Sem título").strip()
