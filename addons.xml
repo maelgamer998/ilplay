@@ -23,25 +23,16 @@
         <news>Versão 1.0.0 - Lançamento do repositório IL PLAY.</news>
     </extension>
 </addon>
-<addon id="plugin.video.ilplay"
-       name="IL PLAY"
-       version="2.1.0"
-       provider-name="IL PLAY">
-  <requires>
-    <import addon="xbmc.python" version="3.0.0"/>
-  </requires>
+<addon id="plugin.video.ilplay" name="IL PLAY" version="2.1.1" provider-name="IL PLAY">
+  <requires><import addon="xbmc.python" version="3.0.0"/></requires>
   <extension point="xbmc.python.script" library="main.py"/>
   <extension point="xbmc.addon.metadata">
     <summary lang="pt_br">IL PLAY - interface própria para TV, filmes e séries</summary>
     <description lang="pt_br">Interface independente do IL PLAY para navegar pelos catálogos de provedores instalados no Kodi. O BrazucaPlay Matrix atua como fornecedor de catálogo e reprodução. O IL PLAY não hospeda conteúdo.</description>
     <disclaimer lang="pt_br">O IL PLAY apenas organiza conteúdos fornecidos por addons instalados pelo usuário.</disclaimer>
-    <platform>all</platform>
-    <license>MIT</license>
-    <assets>
-      <icon>icon.png</icon>
-      <fanart>fanart.jpg</fanart>
-    </assets>
-    <news>[B]v2.1.0[/B] - Interface independente, navegação por categorias e integração de catálogo via JSON-RPC.</news>
+    <platform>all</platform><license>MIT</license>
+    <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
+    <news>[B]v2.1.1[/B] - Interface própria em grade, navegação por páginas e integração via JSON-RPC.</news>
   </extension>
 </addon>
 </addons>
