@@ -25,7 +25,7 @@
 </addon>
 <addon id="plugin.video.ilplay"
        name="IL PLAY"
-       version="2.2.0"
+       version="2.3.1"
        provider-name="IL PLAY">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -42,7 +42,7 @@
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
-        <news>Versão 2.2.0 - Restauração do IL PLAY original: sistema de conteúdo próprio (conteudo/lista.m3u, filmes.json e series.json), TV ao Vivo com grupos e logos, favoritos, busca e paginação. Sem dependências de terceiros.</news>
+        <news>Versão 2.3.1 - Volta ao comportamento da 2.2.0, publicada como versão maior para atualizar automaticamente a partir da 2.3.0. Conteúdo próprio da pasta conteudo/, TV ao Vivo, favoritos, busca e paginação.</news>
     </extension>
 </addon>
 </addons>
