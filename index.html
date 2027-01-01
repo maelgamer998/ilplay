@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IL PLAY - Repositório Kodi</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#3a105c,#080610 75%);color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
-  main{max-width:560px}
-  img{width:min(420px,90vw);border-radius:18px}
-  h1{letter-spacing:2px;margin:24px 0 8px}
-  p{color:#d8ccff;line-height:1.6}
-  code{background:rgba(255,255,255,.12);padding:3px 8px;border-radius:6px;word-break:break-all}
-  a{color:#e879f9}
-  ul{list-style:none;padding:0;line-height:2}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;padding:24px;overflow:hidden;position:relative;background:#07050d}
+  body::before{content:"";position:absolute;inset:-60px;background:radial-gradient(circle at 22% 28%,rgba(255,0,190,.5),transparent 42%),radial-gradient(circle at 80% 22%,rgba(140,40,255,.55),transparent 45%),radial-gradient(circle at 55% 88%,rgba(90,20,200,.45),transparent 50%),#0a0616;filter:blur(38px)}
+  main{position:relative;z-index:1;max-width:560px;width:100%}
+  img{width:min(420px,90vw);border-radius:18px;box-shadow:0 24px 54px rgba(0,0,0,.6);animation:flutuar 4.5s ease-in-out infinite}
+  @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  h1{letter-spacing:3px;margin:26px 0 8px;font-size:42px}
+  p{color:#ddd6f3;line-height:1.6}
+  code{background:rgba(255,255,255,.12);padding:5px 10px;border-radius:8px;word-break:break-all}
+  ul{list-style:none;padding:0;line-height:2;margin-top:26px}
+  li{margin:10px 0}
+  a{display:inline-block;min-width:min(340px,86vw);padding:12px 22px;border:1px solid rgba(255,0,190,.65);border-radius:999px;background:rgba(10,6,20,.55);color:#f3eaff;text-decoration:none;font-weight:bold}
+  a:hover{background:linear-gradient(90deg,#ff00be,#8c28ff);color:#fff}
 </style>
 </head>
 <body>
