@@ -1,0 +1,2 @@
+* Nova identidade visual IL Play: nova logo e novo fanart
+* Interface padrao do Kodi (lista classica), sem tela personalizada
