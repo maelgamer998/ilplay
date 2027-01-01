@@ -6,26 +6,49 @@
 <title>IL PLAY - Repositório Kodi</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;padding:24px;overflow:hidden;position:relative;background:#07050d}
-  body::before{content:"";position:absolute;inset:-60px;background:radial-gradient(circle at 22% 28%,rgba(255,0,190,.5),transparent 42%),radial-gradient(circle at 80% 22%,rgba(140,40,255,.55),transparent 45%),radial-gradient(circle at 55% 88%,rgba(90,20,200,.45),transparent 50%),#0a0616;filter:blur(38px)}
-  main{position:relative;z-index:1;max-width:560px;width:100%}
-  img{width:min(420px,90vw);border-radius:18px;box-shadow:0 24px 54px rgba(0,0,0,.6);animation:flutuar 4.5s ease-in-out infinite}
+  body{margin:0;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;background:#07050d;overflow-x:hidden}
+  .hero{position:relative;padding:70px 20px 90px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:url("repository.ilplay/fanart.jpg") center/cover no-repeat;filter:blur(2px) brightness(.75)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,5,13,.25) 0%,rgba(7,5,13,.55) 55%,#07050d 100%)}
+  .hero>*{position:relative;z-index:1}
+  .logo{width:min(300px,70vw);border-radius:24px;box-shadow:0 24px 54px rgba(0,0,0,.65);animation:flutuar 4.5s ease-in-out infinite}
   @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-  h1{letter-spacing:3px;margin:26px 0 8px;font-size:42px}
+  h1{letter-spacing:3px;margin:26px 0 8px;font-size:clamp(34px,7vw,52px)}
+  h1 span{background:linear-gradient(90deg,#ff00be,#8c28ff);-webkit-background-clip:text;background-clip:text;color:transparent}
   p{color:#ddd6f3;line-height:1.6}
+  .cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px auto 6px;max-width:640px}
+  .cats span{border:1px solid rgba(255,0,190,.65);border-radius:999px;padding:8px 18px;background:rgba(10,6,20,.55);font-weight:bold;font-size:15px}
+  main{max-width:680px;margin:0 auto;padding:10px 22px 56px}
   code{background:rgba(255,255,255,.12);padding:5px 10px;border-radius:8px;word-break:break-all}
+  .passos{text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px 26px;margin:34px 0;line-height:1.9;color:#e6e0f7}
+  .passos h2{margin:0 0 10px;font-size:24px;text-align:center}
+  .passos ol{margin:0;padding-left:22px}
   ul{list-style:none;padding:0;line-height:2;margin-top:26px}
   li{margin:10px 0}
-  a{display:inline-block;min-width:min(340px,86vw);padding:12px 22px;border:1px solid rgba(255,0,190,.65);border-radius:999px;background:rgba(10,6,20,.55);color:#f3eaff;text-decoration:none;font-weight:bold}
-  a:hover{background:linear-gradient(90deg,#ff00be,#8c28ff);color:#fff}
+  a{display:inline-block;min-width:min(340px,86vw);padding:12px 22px;border:1px solid rgba(255,0,190,.65);border-radius:999px;background:rgba(10,6,20,.55);color:#f3eaff;text-decoration:none;font-weight:bold;transition:.25s}
+  a:hover{background:linear-gradient(90deg,#ff00be,#8c28ff);color:#fff;transform:translateY(-2px)}
+  footer{color:#a99fc7;font-size:14px;padding:0 20px 36px}
 </style>
 </head>
 <body>
+<header class="hero">
+  <img class="logo" src="plugin.video.ilplay/icon.png" alt="IL PLAY">
+  <h1>IL <span>PLAY</span></h1>
+  <p>Seu cinema em casa, no Kodi.</p>
+  <div class="cats"><span>Filmes</span><span>Séries</span><span>Novelas</span><span>TV ao Vivo</span><span>Animes</span></div>
+</header>
 <main>
-  <img src="repository.ilplay/fanart.jpg" alt="IL PLAY">
-  <h1>IL PLAY</h1>
   <p>Repositório oficial do IL PLAY para Kodi.</p>
   <p>Fonte para adicionar no Kodi:<br><code>https://maelgamer998.github.io/ilplay/</code></p>
+  <div class="passos">
+    <h2>Como instalar</h2>
+    <ol>
+      <li>No Kodi, abra Configurações, Gerenciador de arquivos, Adicionar fonte e cole o endereço acima.</li>
+      <li>Abra Add-ons, Instalar de um arquivo zip, escolha a fonte IL Play e a pasta repository.ilplay.</li>
+      <li>Depois, em Instalar do repositório, instale o add-on de vídeo IL PLAY.</li>
+      <li>Pronto: as atualizações chegam sozinhas.</li>
+    </ol>
+  </div>
   <ul>
 <li><a href="repository.ilplay/">repository.ilplay/</a></li>
 <li><a href="plugin.video.ilplay/">plugin.video.ilplay/</a></li>
@@ -33,5 +56,6 @@
 <li><a href="addons.xml.md5">addons.xml.md5</a></li>
   </ul>
 </main>
+<footer>IL Play — filmes, séries, novelas, TV ao vivo e animes em um só lugar.</footer>
 </body>
 </html>
