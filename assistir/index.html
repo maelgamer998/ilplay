@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
 <title>IL Play TV — Assistir no navegador</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#07050d;color:#fff;font-family:Arial,Helvetica,sans-serif}
 header{display:flex;align-items:center;gap:14px;padding:14px 20px;background:linear-gradient(90deg,#160a2a,#07050d);border-bottom:1px solid rgba(255,0,190,.35)}
 header img{width:52px;height:52px;object-fit:contain}
-header h1{font-size:24px;margin:0;letter-spacing:2px}header h1 span{color:#ff00be}
-header p{margin:2px 0 0;color:#cfc7ea;font-size:14px}
+header h1{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:27px;margin:0;letter-spacing:1px}header h1 span{color:#ff00be}
+header p{font-family:Poppins,Arial,sans-serif;font-weight:600;margin:2px 0 0;color:#cfc7ea;font-size:14px}
 .layout{display:flex;gap:18px;padding:18px;max-width:1500px;margin:0 auto;align-items:flex-start}
 .tv{flex:1;min-width:0}
 .tela{position:relative;background:#000;border-radius:18px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,0,190,.35)}
 video{width:100%;height:100%;display:block;background:#000}
 .estatica{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .18s;background:repeating-conic-gradient(#222 0 .0001%,#000 .0002% .0003%) 50%/2px 2px;mix-blend-mode:screen}
 .estatica.on{opacity:.85}
-.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
-.marca{position:absolute;right:16px;bottom:14px;width:74px;opacity:.92;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))}
+.scan{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.marca{position:absolute;right:16px;bottom:14px;width:67px;opacity:.92;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))}
 .canal-atual{position:absolute;left:16px;top:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,0,190,.5);border-radius:999px;padding:7px 16px;font-weight:bold;opacity:0;transition:opacity .3s}
 .canal-atual.on{opacity:1}
 .aviso{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:#ddd6f3;background:rgba(0,0,0,.72)}
@@ -49,6 +50,15 @@ button:hover{background:linear-gradient(90deg,#ff00be,#8c28ff)}
       <button id="anterior">Canal anterior</button>
       <button id="proximo">Próximo canal</button>
       <button id="telaCheia">Tela cheia</button>
+      <label style="display:flex;align-items:center;gap:8px">Filtro
+        <select id="filtro" style="background:#0d0918;color:#fff;border:1px solid rgba(255,0,190,.55);border-radius:999px;padding:10px 14px;font-weight:bold">
+          <option value="limpo" selected>Limpo</option>
+          <option value="cinema">Cinema</option>
+          <option value="vivo">Vivo</option>
+          <option value="suave">Suave</option>
+          <option value="tv">TV antiga</option>
+        </select>
+      </label>
     </div>
   </section>
   <aside class="lista">
@@ -118,6 +128,11 @@ function tocar(i){
 document.getElementById('busca').addEventListener('input',function(e){desenhar(e.target.value.toLowerCase())});
 document.getElementById('anterior').onclick=function(){tocar((atual-1+canais.length)%canais.length)};
 document.getElementById('proximo').onclick=function(){tocar((atual+1)%canais.length)};
+document.getElementById('filtro').addEventListener('change',function(e){
+  var f=e.target.value,scan=document.querySelector('.scan');
+  scan.style.opacity=(f==='tv')?'1':'0';
+  video.style.filter={limpo:'none',cinema:'contrast(1.12) saturate(1.08) brightness(.97)',vivo:'contrast(1.08) saturate(1.35)',suave:'brightness(1.06) contrast(.96) saturate(1.05)',tv:'contrast(1.05) saturate(.82) brightness(1.02)'}[f]||'none';
+});
 document.getElementById('telaCheia').onclick=function(){var t=document.getElementById('tela');if(t.requestFullscreen)t.requestFullscreen()};
 fetch('../conteudo/lista.m3u').then(function(r){return r.text()}).then(function(t){
   canais=parseM3U(t);desenhar('');
