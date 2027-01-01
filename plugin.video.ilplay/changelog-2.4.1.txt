@@ -1,0 +1,3 @@
+* Icones de categoria estilo filme e logo do canal nos itens
+* Novo icone com fundo do fanart e logo centralizada
+* Titulos em negrito na lista padrao do Kodi

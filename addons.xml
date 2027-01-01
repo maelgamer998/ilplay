@@ -25,7 +25,7 @@
 </addon>
 <addon id="plugin.video.ilplay"
        name="IL PLAY"
-       version="2.4.0"
+       version="2.4.1"
        provider-name="IL PLAY">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -41,8 +41,11 @@
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
+            <screenshot>resources/screenshots/screenshot-1.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-2.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-3.jpg</screenshot>
         </assets>
-        <news>Versão 2.4.0 - Nova identidade visual IL Play (nova logo e novo fanart) e interface padrão do Kodi, em lista clássica.</news>
+        <news>Versão 2.4.1 - Ícones de categoria estilo filme, logo do canal nos itens, novo ícone com fundo do fanart e screenshots nas informações do add-on.</news>
     </extension>
 </addon>
 </addons>
