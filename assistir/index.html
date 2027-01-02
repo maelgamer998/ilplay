@@ -131,7 +131,7 @@ var canais=[],atual=-1,hls=null;
 var video=document.getElementById('video'),estatica=document.getElementById('estatica'),
     aviso=document.getElementById('aviso'),rotulo=document.getElementById('canalAtual');
 function parseM3U(texto){
-  var linhas=texto.split(/\\r?\\n/),lista=[],info=null;
+  var linhas=texto.replace(/^\\uFEFF/, '').split(/\r?\n/),lista=[],info=null;
   linhas.forEach(function(l){
     l=l.trim();
     if(l.indexOf('#EXTINF')===0){
@@ -171,7 +171,7 @@ function tocar(i){
     aviso.style.display='flex';
   }
   setTimeout(function(){
-    if(window.Hls&&Hls.isSupported()&&/\\.m3u8/i.test(c.url)){
+    if(window.Hls&&Hls.isSupported()&&/\.m3u8(?:$|[?#])/i.test(c.url)){
       hls=new Hls();hls.loadSource(c.url);hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED,function(){estatica.classList.remove('on');video.play().catch(function(){})});
       hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal)falhou()});
@@ -194,10 +194,37 @@ document.getElementById('filtro').addEventListener('change',function(e){
   video.style.filter={limpo:'none',cinema:'contrast(1.12) saturate(1.08) brightness(.97)',vivo:'contrast(1.08) saturate(1.35)',suave:'brightness(1.06) contrast(.96) saturate(1.05)',tv:'contrast(1.05) saturate(.82) brightness(1.02)'}[f]||'none';
 });
 document.getElementById('telaCheia').onclick=function(){var t=document.getElementById('tela');if(t.requestFullscreen)t.requestFullscreen()};
-fetch('../conteudo/lista.m3u').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){
-  canais=parseM3U(t);desenhar('');if(canais.length)tocar(0);
-  else document.getElementById('canais').innerHTML='<div class="empty"><i class="fa-solid fa-circle-info"></i>Nenhum canal disponível na lista.</div>';
-}).catch(function(){document.getElementById('contador').textContent='INDISPONÍVEL';document.getElementById('canais').innerHTML='<div class="empty"><i class="fa-solid fa-triangle-exclamation"></i>Não foi possível carregar a lista de canais.</div>'});
+function carregarListaM3U(){
+  var contador=document.getElementById('contador');
+  var caixa=document.getElementById('canais');
+  contador.textContent='CARREGANDO';
+  caixa.innerHTML='<div class="empty"><i class="fa-solid fa-spinner fa-spin"></i>Carregando canais...</div>';
+
+  // Mantém o caminho original relativo à página do player.
+  fetch('../conteudo/lista.m3u?atualizado='+Date.now(), {cache:'no-store'})
+    .then(function(r){
+      if(!r.ok) throw new Error('Não foi possível acessar ../conteudo/lista.m3u (HTTP '+r.status+').');
+      return r.text();
+    })
+    .then(function(t){
+      // Remove BOM e normaliza quebras de linha Windows/Linux.
+      t=t.replace(/^\\uFEFF/, '').replace(/\\r\\n?/g, '\\n');
+      canais=parseM3U(t);
+      if(!canais.length){
+        contador.textContent='0 CANAIS';
+        caixa.innerHTML='<div class="empty"><i class="fa-solid fa-circle-info"></i>A lista foi encontrada, mas nenhum canal válido foi identificado. Confira se o arquivo contém linhas #EXTINF seguidas pelos endereços dos canais.</div>';
+        return;
+      }
+      desenhar('');
+      tocar(0);
+    })
+    .catch(function(err){
+      contador.textContent='INDISPONÍVEL';
+      caixa.innerHTML='<div class="empty"><i class="fa-solid fa-triangle-exclamation"></i><strong>Falha ao carregar a lista M3U.</strong><br><br>'+err.message+'<br><br>Confira se o arquivo está em <b>../conteudo/lista.m3u</b> em relação à página do player.</div>';
+      console.error('IL PLAY — erro ao carregar lista M3U:', err);
+    });
+}
+carregarListaM3U();
 </script>
 </body>
 </html>
